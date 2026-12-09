@@ -424,7 +424,7 @@ def fig_skk_twoline():
                                        ('tauL', 'tau', C.C_T, '-', r'$T$')):
             ax.semilogy(t[m], D[f'{case}_{nm}_{key}'][m] ** 2, color=col, ls=ls, lw=C.LW_MAIN, label=lab)
             ax.axhline(M[nm][ref] ** 2, color=col, ls=':', lw=C.LW_GUIDE)
-        ax.set_xlim(0, 88); ax.set_ylim(1e-9, 1e3)
+        ax.set_xlim(0, 88); ax.set_ylim(1e-12, 1e3)   # R_L = 1.3e-10 (centre-referenced, 2026-11-19)
         ax.set_ylabel(r'$R_L,\ R_R,\ T$')
         ax.legend(loc='center right', fontsize=5)
         i = np.searchsorted(t, 85.0)
@@ -559,7 +559,7 @@ def fig_longhi():
                                        ('tauL', 'T', C.C_T, '-', r'$T$')):
             ax.semilogy(t[m], Q[f'{nm}_{key}'][m] ** 2, color=col, ls=ls, lw=C.LW_MAIN, label=lab)
             ax.axhline(M[ref], color=col, ls=':', lw=C.LW_GUIDE)
-        ax.set_xlim(0, 88); ax.set_ylim(1e-10, 1e4)
+        ax.set_xlim(0, 88); ax.set_ylim(1e-13, 1e4)   # R_L = 1.3e-11 (centre-referenced, 2026-11-19)
         ax.set_ylabel(r'$R_L,\ R_R,\ T$')
         ax.set_xlabel(r'time after turn-on ($T_r$)')
         ax.legend(loc='center right', fontsize=5)

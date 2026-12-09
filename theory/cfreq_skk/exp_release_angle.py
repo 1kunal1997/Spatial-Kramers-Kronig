@@ -52,7 +52,8 @@ def budget(Q, N, theta=0.0, pol='s', keep_trace=False):
     E = lambda x, m=slice(None): float(np.sum(x[m] ** 2) * DT)
     Ein = E(dc)
     out = dict(pred_rL=abs(oc['rL'][0]), pred_rR=abs(oc['rR'][0]), pred_tau=abs(oc['tauL'][0]))
-    for side, (rk, tk) in {'L': ('rL', 'tL'), 'R': ('rR', 'tR')}.items():
+    # energy budget: physical fields at the faces, so the entry-face r (rt() rL/rR are centre-referenced)
+    for side, (rk, tk) in {'L': ('rL_face', 'tL'), 'R': ('rR_face', 'tR')}.items():
         r = cf.synthesize(o[rk], dc); tr = cf.synthesize(o[tk], dc)
         out[f'{side}_R_prompt'] = E(r, t < T_STOP) / Ein
         out[f'{side}_R_delayed'] = E(r, t >= T_STOP) / Ein

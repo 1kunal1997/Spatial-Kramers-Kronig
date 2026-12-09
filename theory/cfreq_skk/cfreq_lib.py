@@ -167,7 +167,13 @@ def rt(eps, d, w, kx=0.0, mu=None, pol='s', theta=None):
     eps (nw, N) or (N,) layer permittivities at the frequencies w (nw,), thicknesses d (N,),
     vacuum on both sides. Returns dict(rL, tL, rR, tR, tau) where t is the exit-face field /
     entry-face incident field, and tau = t * exp(-i kb L) is the transmission RELATIVE to free
-    propagation over the same length (tau = 1 <=> the slab is invisible)."""
+    propagation over the same length (tau = 1 <=> the slab is invisible).
+
+    rL, rR (2026-11-19) are referenced at the CENTRE of the stack: r = r_face * exp(-i kb L), i.e.
+    the reflected field divided by the drive one transit time EARLIER, E_inc(t - L/c), the same
+    normalisation as tau. At complex w the face-referenced |r_face| carries a round trip of
+    vacuum-padding growth e^{|w''| L} that is not a property of the profile (B1s R_R = 2.1 at the
+    faces vs 0.17 at the centre). |r| is unchanged at real w. rL_face, rR_face: entry-face values."""
     w = np.atleast_1d(np.asarray(w, dtype=complex))
     w = np.where(w == 0, 1e-9, w)              # DC: kb = 0 makes r singular; nudge it
     eps = np.atleast_2d(eps)
@@ -187,8 +193,9 @@ def rt(eps, d, w, kx=0.0, mu=None, pol='s', theta=None):
     rR, tR = _rt_from_M(_layer_product(eps[:, ::-1], d[::-1], k0, kx,
                                        None if mu is None else mu[:, ::-1], pol), kb)
     L = d.sum()
-    return dict(rL=rL, tL=tL, rR=rR, tR=tR, tauL=tL * np.exp(-1j * kb * L),
-                tauR=tR * np.exp(-1j * kb * L), kb=kb)
+    ph = np.exp(-1j * kb * L)
+    return dict(rL=rL * ph, rR=rR * ph, tL=tL, tR=tR, tauL=tL * ph, tauR=tR * ph, kb=kb,
+                rL_face=rL, rR_face=rR)
 
 
 def discretize(fun, y_lo, y_hi, n):

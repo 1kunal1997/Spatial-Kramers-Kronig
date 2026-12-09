@@ -389,7 +389,9 @@ def _lens_td():
     t = np.arange(NT) * DT / 2
     c = 0.28 * cf.TWO_PI
     dcx, tl = cf.complex_response_shifted(lambda w: _lens_rt(w)['tL'], t, LENS_ETA, 5.0, T0, c)
-    _, rl = cf.complex_response_shifted(lambda w: _lens_rt(w)['rL'], t, LENS_ETA, 5.0, T0, c)
+    # lens: r and t both at the SAME instant (Long et al.'s image = source convention), so the
+    # entry-face r, not rt()'s centre-referenced rL (2026-11-19)
+    _, rl = cf.complex_response_shifted(lambda w: _lens_rt(w)['rL_face'], t, LENS_ETA, 5.0, T0, c)
     return t - T0, tl / dcx, rl / dcx, oc
 
 
@@ -483,7 +485,7 @@ def fig_time():
     ax_c.plot([], [], color=C.C_EPS_IM, label='KHP (virtual gain)')
     ax_c.plot([], [], color=C.C_EPS_RE, label='Lorentzian (lossy)')
     ax_c.set_xlim(0, 60); ax_c.set_ylim(1e-6, 1e3)
-    ax_c.set_xlabel(r'time after turn-on ($T_r$)'); ax_c.set_ylabel(r'$|r(t)|/|E_{\rm inc}(t)|$')
+    ax_c.set_xlabel(r'time after turn-on ($T_r$)'); ax_c.set_ylabel(r'$|r(t)|/|E_{\rm inc}(t-L/c)|$')
     ax_c.legend(loc='lower right', fontsize=5)
 
     # d: Long et al. 2026 perfect lens (Table 1), 1-D normal incidence
@@ -491,8 +493,8 @@ def fig_time():
     ax_d.semilogy(t, np.abs(tl), color=C.C_T, label=r'$|t(t)|/|E_{\rm inc}(t)|$')
     ax_d.semilogy(t, np.abs(rl), color=C.C_R, label=r'$|r(t)|/|E_{\rm inc}(t)|$')
     ax_d.axhline(abs(oc['tL'][0]), color=C.C_T, ls='--', lw=C.LW_GUIDE)
-    ax_d.axhline(abs(oc['rL'][0]), color=C.C_R, ls='--', lw=C.LW_GUIDE)
-    print(f'B3d Long lens at w_c: |t|={abs(oc["tL"][0]):.4f} |r|={abs(oc["rL"][0]):.2e}')
+    ax_d.axhline(abs(oc['rL_face'][0]), color=C.C_R, ls='--', lw=C.LW_GUIDE)
+    print(f'B3d Long lens at w_c: |t|={abs(oc["tL"][0]):.4f} |r|={abs(oc["rL_face"][0]):.2e}')
     ax_d.set_xlim(0, 40); ax_d.set_ylim(1e-3, 1e3)
     ax_d.set_xlabel(r'time after turn-on ($T_r$)'); ax_d.set_ylabel('Long et al. lens')
     ax_d.legend(loc='upper left', fontsize=5)
@@ -830,8 +832,8 @@ def fig_lens():
     ax_b.semilogy(t, np.abs(tl) ** 2, color=C.C_T, label=r'$|t(t)|^2$')
     ax_b.semilogy(t, np.abs(rl) ** 2, color=C.C_R, label=r'$|r(t)|^2$')
     ax_b.axhline(abs(oc['tL'][0]) ** 2, color=C.C_T, ls=':', lw=C.LW_GUIDE)
-    ax_b.axhline(abs(oc['rL'][0]) ** 2, color=C.C_R, ls=':', lw=C.LW_GUIDE)
-    print(f'B3L at w_c: T={abs(oc["tL"][0])**2:.4f} R={abs(oc["rL"][0])**2:.2e}; at t=40: '
+    ax_b.axhline(abs(oc['rL_face'][0]) ** 2, color=C.C_R, ls=':', lw=C.LW_GUIDE)
+    print(f'B3L at w_c: T={abs(oc["tL"][0])**2:.4f} R={abs(oc["rL_face"][0])**2:.2e}; at t=40: '
           f'T={np.interp(40, t, np.abs(tl)**2):.3g} R={np.interp(40, t, np.abs(rl)**2):.3g}')
     ax_b.set_xlim(0, 40); ax_b.set_ylim(1e-10, 1e6)
     ax_b.set_xlabel(r'time after turn-on ($T_r$)')
@@ -997,7 +999,7 @@ def fig_grow():
           f'|tau|={abs(oc["tauL"][0]):.3f}; real-w min/max |rL|^2 = {np.abs(o["rL"]).min()**2:.2f}/'
           f'{np.abs(o["rL"]).max()**2:.2f}, max |1-R-T| = {np.abs(1-np.abs(o["rL"])**2-np.abs(o["tL"])**2).max():.1e}')
     ax_b.set_xlim(0, 60); ax_b.set_ylim(1e-4, 1)
-    ax_b.set_xlabel(r'time after turn-on ($T_r$)'); ax_b.set_ylabel(r'$|r(t)|/|E_{\rm inc}(t)|$')
+    ax_b.set_xlabel(r'time after turn-on ($T_r$)'); ax_b.set_ylabel(r'$|r(t)|/|E_{\rm inc}(t-L/c)|$')
     ax_b.legend(loc='lower right')
     C.label_panels(fig, [(ax_a, 'a'), (ax_b, 'b')])
     C.save(fig, os.path.join(OUT, 'B4_growing_drive_lossless.png'))

@@ -11,7 +11,7 @@ y, chi, d = cf.discretize(lambda y: 0*y+(n**2-1), 0, L, 7)
 w=cf.TWO_PI; k=w
 r12=(1-n)/(1+n); ph=np.exp(2j*n*k*L)
 r_airy=(r12 - r12*ph)/(1-r12**2*ph)
-o=cf.rt(1+chi,d,[w]); print('airy', o['rL'], r_airy)
+o=cf.rt(1+chi,d,[w]); print('airy', o['rL_face'], r_airy)
 # 3. Lorentz design reproduces target at wc, and is passive at real w
 wc=cf.omega_c(0.05)
 chi=np.array([0.3+0.2j, -0.4-0.5j, 0.1-0.05j, 1e-6+0j])

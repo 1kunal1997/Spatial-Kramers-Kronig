@@ -196,6 +196,79 @@ These are ranked by risk.
 
 ---
 
+## 5. UNDERMIND CROSS-CHECK (2026-12-09)
+
+Two Undermind deep searches. Workspace "Complex-frequency sKK: prior-art check":
+https://app.undermind.ai/projects/9b71615a-b047-4f45-b5a8-a3b49f8b6df8
+
+| Search | Scope | Hits |
+|---|---|---|
+| #1 "Two-resonance passive media with stable virtual gain" | Verdict (ii) | 48 |
+| #2 "Complex-frequency excitation of spatial Kramers-Kronig and reflectionless media" | Verdict (iii) | 60 |
+
+Neither search was asked about the thickness claim (#3). See the note at the end of this section.
+
+**Verdict (ii) confirmed: no medium-level result.**
+- The search report found no passive multi-resonance medium with Im ε(ω_c) < 0 and every pole
+  decaying faster than the drive.
+- It also derived a narrow no-go independently: a sum of positive-weight, uncoupled Lorentz lines
+  cannot do it.
+  - Reason: each term's Im χ_j(ω_c) ∝ f_j·ω′·(γ_j − 2Γ).
+  - So γ_j > 2Γ for all j forces Im χ ≥ 0.
+- It calls subtracted-line or coupled media "open: no proof, no counterexample". Our two-line
+  medium (one f < 0, net passive on the real axis) sits exactly in that gap.
+  - Framing for the paper: "positive sums can't; a subtracted line can".
+
+**Verdict (iii) confirmed: nothing found.** The search report says, verbatim: "Direct application to spatial-KK or invisible profiles: none
+identified … Passive replacement of their spatial gain regions using complex-frequency excitation:
+no realization or proposal identified."
+
+**Full texts read by Undermind sub-agents (2026-12-09):**
+- **Khurgin, Alù, Kozlov, Lalanne, arXiv:2607.02211.**
+  - Single Lorentz only. Effective damping γ/2 − Γ.
+  - Settling assumed when "natural decay times γ_n are faster than Γ".
+  - Their three overlapping resonances (Fig. 5) are a resolution test, not a gain design.
+  - No multi-resonance construction and no impossibility proof.
+- **Xue et al., Nat. Commun. 17, 3359 (2026).**
+  - Single WGM coupled-mode model. Threshold g = κ = κ_i + κ₁ + κ₂.
+  - Response settles below threshold, grows linearly at threshold, grows exponentially above it.
+  - No material Im ε < 0, no FP/multimode or thickness analysis, no EIT/two-oscillator/sKK.
+  - Our L_th is its distributed, dispersive analogue.
+- **Farhi et al., arXiv:2506.03485 (PRA 2026 version listed as "Anonymous").**
+  - A drive matched to a pole gives a response ∝ t; at an exceptional point (two-slab + Bragg
+    mirrors), ∝ t².
+  - Transient growth only. No settling analysis, no virtual-gain framing, no thickness sweep.
+- **Dirdal & Skaar, PRA 88, 033834 (2013), "Superpositions of Lorentzians as the class of causal functions".** New to us.
+  - Signed Lorentz sums are allowed.
+  - A finite sum is passive iff the total weighted Im χ ≥ 0 at every ω > 0. This is our C1.
+  - Complex frequency only appears in the upper half-plane, as regularisation. No virtual gain.
+  - **Cite for the passivity of the subtracted-line medium.**
+
+**New citations (not in sections 1–4):**
+- Ben Soltane et al., "Derivation of the Transient and Steady Optical States from the Poles of the
+  S-Matrix", Laser Photon. Rev. (2022), doi:10.1002/lpor.202200141. Background for the
+  pole-vs-drive criterion. Not read.
+- He, …, Stone, "Coherent Control of Complex Frequency Wave Scattering via Complex Spectra",
+  Metamaterials 2026 congress, doi:10.1109/Metamaterials70235.2026.11718667. Abstract-level only;
+  probably peripheral.
+- Guan et al., Nat. Mater. 23, 506 (2024), "Compensating losses in polariton propagation with
+  synthesized complex frequency excitation", doi:10.1038/s41563-023-01787-8. Synthetic CF,
+  loss-compensation context.
+
+**Already in this file, re-surfaced by Undermind:**
+- Li 2020 (virtual PT)
+- Lalanne & Wu
+- Kim 2022 PRL, Kim 2023 PRX, and the Kim 2025 review
+- Long 2026, Gu 2022, Zouros, Loulas 2025, Millard 2026, Guan 2026 (arXiv:2604.26628), Novitsky & Shalin 2023
+- Horsley 2015/2016, Longhi 2015, Brandstötter 2018, Hayran 2020
+
+**Thickness claim (#3):** not searched by Undermind. Its known prior art is still what sections 1–4 found:
+- Xue 2026: lumped single-mode threshold.
+- Novitsky PRA 107, 013516 (2023): virtual gain only transient, and the non-dispersive slab FP pole
+  Im ω ∝ ln((n−1)/(n+1))/L, its Eq. 5.
+
+---
+
 # APPENDIX A — RAW FINDINGS LOG AND WORK STATE (chronological; kept for resumption)
 
 ## WORK STATE (for resumption)
