@@ -650,3 +650,101 @@ A separate claude.ai session (literature only: no code, plots or numbers) listed
   where B8 had R_R = 2.1) works with the same per-layer recipe, at a 2.4× longer structure. Only the profile
   parameter Θ had to move off the edge of Longhi's own theorem.
 - Not done: time domain at oblique incidence; Θ = 2.5k₀ in time; η = 0.01.
+
+## Paper storyline (agreed 2026-12-10)
+
+One paper: all of the complex-frequency sKK work. Figures come first; their order becomes the outline.
+
+**Novel (headline).**
+- A passive **subtracted-line (two-line) medium**: a broad Lorentz line minus a narrow one, net
+  passive on the real axis (Dirdal & Skaar 2013 passivity condition). It reaches Im ε(ω_c) < 0
+  with **every material pole decaying faster than the drive**, so virtual gain settles in the time
+  domain.
+  - Undermind #1 (2026-12-09) found no prior medium-level result.
+  - Its report independently shows that sums of positive-weight Lorentz lines cannot do this.
+    Framing: "positive sums can't; a subtracted line can".
+- **Application to gain-requiring sKK profiles** built from passive layers:
+  - KHP unit transmission (R_L = 0, T = 1), Longhi bidirectional invisibility;
+  - settled in the time domain, where single-Lorentz (Long-type) layers diverge.
+  - Undermind #2 found no prior application.
+  - "Unit transmission / one-way reflectionless without gain" is the application.
+
+**Expected extension (supporting section, NOT a headline).**
+- Thickness / Fabry–Pérot settling limit, L_th = ln(1/|r|)/g.
+- The pieces are published (Undermind #3):
+  - drive-vs-mode criterion: Lalanne & Wu, Xue;
+  - FP decay ∝ ln(1/|r|)/L: Novitsky 2023 Eq. 5, Ismail & Gralak, Colom;
+  - real-gain thickness thresholds: Dorofeenko 2012;
+  - FP chains accumulating at material poles: Salfore & Mencagli 2026, Ismail & Gralak.
+- Novitsky is the closest single precursor: a slab, a decaying drive, and the FP decay formula.
+- Ours:
+  - concrete numbers for a dispersive virtual-gain slab (2.09λ vs 2.1–2.25λ exact), time-domain
+    confirmed;
+  - the observation that our reflectionless sKK stacks have no FP pole near the drive;
+  - the ε = 2 lossless-slab example (B7n), showing the limit is generic cavity physics.
+
+**Language to use.**
+- "All material poles below the drive line" is **necessary but not sufficient**.
+- "All poles of t(ω) and r(ω) below the drive line" is **necessary and sufficient**.
+- The material pole is the accumulation point of an FP chain (the "comet"; derivation below).
+
+**Known, cite (do not claim).**
+- The settling criterion itself: linear-response / Laplace-transform fact. Cite:
+  - Li 2020 and Kim 2022 for complex-frequency photonics;
+  - Lalanne & Wu 2026 for the QNM statement;
+  - Xue 2026 for the experiment.
+- Single-Lorentz instability: Guan 2023/2026, Novitsky 2023, Khurgin 2026.
+- Mechanism precursor: Li 2020 (virtual PT).
+
+**Before submission:** a full citation audit. Novitsky's thickness relevance nearly slipped through.
+
+## Why Fabry–Pérot poles accumulate at a material pole (2026-12-10)
+
+**1. Exact pole condition.** For a homogeneous slab (index n(ω) = √ε(ω), thickness L, vacuum
+outside, c = 1):
+
+  t(ω) = (1 − r²) e^{inωL} / (1 − r² e^{2inωL}),  with r(ω) = (n − 1)/(n + 1).
+
+Poles are the zeros of the denominator:
+
+  r(ω)² e^{2in(ω)ωL} = 1  ⇔  n(ω) ω L = mπ − i ln(1/r(ω)),  m = 0, ±1, ±2, …
+
+There is one solution per integer m: the FP order, the round-trip phase 2nωL winding by 2π.
+
+**2. Non-dispersive slab.** n is constant, so
+
+  ω_m = [mπ − i ln(1/r)] / (nL),  i.e. Re ω_m = mπ/(nL),  Im ω_m = −ln(1/r)/(nL).
+
+So m → ∞ sends the poles off to ω → ∞. All share one decay rate (B7n).
+
+**3. Dispersive slab.** Infinitely many m can also be fitted *at finite frequency*, wherever
+n(ω)ω → ∞. That happens only at a pole of ε.
+- Near a material pole ω_p: ε(ω) ≈ A/(ω_p − ω), with A the complex residue.
+- So n ≈ √(A/(ω_p − ω)) → ∞.
+- As n → ∞: r → 1, and ln(1/r) ≈ 2/n → 0, so the right side → mπ.
+- Solving n(ω_m) ω_p L ≈ mπ:
+
+  **ω_m ≈ ω_p − A (ω_p L / mπ)²**   (m → ∞)
+
+**4. Consequences.**
+1. The chain converges to ω_p like 1/m², from the side set by arg A. That gives infinitely many
+   poles, and Im ω_m → Im ω_p.
+   - If the material pole is above the drive line, some FP poles are too.
+   - This is why the material condition is **necessary**.
+2. ω_p itself is not a pole of t. There n → ∞ and r → 1 (perfect mirror), so t → 0, the dark
+   background around × in the maps.
+3. The low-m end of the chain feels the faces and is L-dependent. Above L_th it is these modes
+   that cross the drive, which is why the material condition is **not sufficient**.
+4. Thicker L pushes the chain closer to ω_p at fixed m (the L² factor). At fixed m it packs more
+   modes near the pole.
+5. Polariton picture: the slab samples k = nω ≈ mπ/L. Large k exists only on the flat,
+   matter-like branch at ω_p.
+
+**Check (2026-12-10).** Single-Lorentz slab: ω₀ = 2π, γ = 0.5, ω_p = π, L = 1, c = 1. Exact
+poles by root-finding (residual < 1e-10):
+
+| m | 5 | 10 | 20 | 40 | 80 |
+|---|---|---|---|---|---|
+| m²\|ω_m − ω_p\| | 3.569 | 3.250 | 3.170 | 3.151 | 3.146 |
+
+Prediction: \|A\|(\|ω_p\|L/π)² = 3.144. The law holds, with O(1/m) corrections.

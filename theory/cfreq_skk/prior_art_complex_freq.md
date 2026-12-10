@@ -262,10 +262,122 @@ no realization or proposal identified."
 - Long 2026, Gu 2022, Zouros, Loulas 2025, Millard 2026, Guan 2026 (arXiv:2604.26628), Novitsky & Shalin 2023
 - Horsley 2015/2016, Longhi 2015, Brandstötter 2018, Hayran 2020
 
-**Thickness claim (#3):** not searched by Undermind. Its known prior art is still what sections 1–4 found:
-- Xue 2026: lumped single-mode threshold.
-- Novitsky PRA 107, 013516 (2023): virtual gain only transient, and the non-dispersive slab FP pole
-  Im ω ∝ ln((n−1)/(n+1))/L, its Eq. 5.
+**Thickness claim (#3): searched 2026-12-09.** "Thickness and Fabry-Perot limits on settling under
+complex-frequency excitation", 71 hits.
+
+Verdict: **the pieces exist; the combination does not.**
+- Nobody varies slab or multilayer thickness under a decaying drive.
+- Undermind's report itself *deduces* L_th ≃ ln(1/|r|)/g from two published pieces:
+  1. the drive-vs-mode-rate criterion (Lalanne & Wu, Xue);
+  2. the FP decay rate γ_FP = (c/nL) ln(1/|r|) (Colom 2020; Ismail & Gralak 2016; Novitsky Eq. 5).
+
+  So a referee can do the same. **Present L_th as a modest, expected extension, not a discovery.**
+- The gap the report names is a unified analysis that:
+  - varies L under the decaying drive;
+  - tracks all dispersive poles, including material-pole families;
+  - separates divergence relative to the drive from absolute field growth.
+
+  That is what B7_pole_vs_thickness plus the B8 pole check do.
+
+**Must-not-claim additions:**
+- "FP modes accumulate at the material pole" is **known**:
+  - Salfore & Mencagli, Opt. Mater. Express (2026), doi:10.1364/ome.618605: finite Lorentz slab,
+    slab modes accumulating at material singularities, which give the slow transient.
+  - Ismail & Gralak, arXiv:1610.03639: FP poles denser and longer-lived near the material
+    resonance.
+  - Sehmi, Langbein, Muljarov, PRB 101, 045304 (2020): resonant-state series tied to material
+    poles.
+  - Our polariton-branch explanation can stay, cited to these papers.
+- Length-dependent pole crossing in *real* gain slabs is classic:
+  - Dorofeenko et al., Phys. Usp. 55, 1080 (2012), doi:10.3367/UFNe.0182.201211b.1157: separate
+    thicknesses for R > 1, Airy-series divergence, and pole crossing.
+  - Bahlouli et al., PRB 72, 094304 (2005).
+  - Hågenvik & Skaar, JOSA B 32, 1947 (2015).
+  - Zyablovsky et al. (2011, 2012).
+  - Our L_th is the virtual-gain analogue of these. **Cite Dorofeenko 2012 as the
+    real-gain counterpart.**
+
+**Also relevant:**
+- Lepeshov & Krasnok, Optica (2020), "Virtual optical pulling force", doi:10.1364/optica.391569:
+  CF virtual gain tied to the FP poles of a fixed-thickness slab.
+- Colom, Stout, Bonod, arXiv:2004.03000: QNM impulse response of an FP slab.
+- Ben Soltane et al. 2022/2023: S-matrix poles → transient + steady state, dispersive FP cavity.
+- Loulas 2025: exact CF time-domain theory for dielectric plates. Closest slab-under-CF paper;
+  abstract only.
+
+**What stays new for thickness:**
+- the threshold under a *decaying drive* for a *dispersive virtual-gain* slab, with numbers
+  (2.09λ analytic vs 2.1–2.25λ exact) and time-domain confirmation;
+- that a reflectionless sKK stack has no FP pole near the drive (B8 pole check). The report
+  agrees reflectionlessness removes the FP mechanism but notes this is not a general proof, so
+  phrase it as an observation for our stacks.
+
+**Paper metadata (2026-12-09):**
+- Farhi et al. is published: PRA 114, 033518 (2026), "Time-domain excitation of finite-lifetime
+  resonances and their exceptional points" (arXiv:2506.03485).
+- Severs Millard et al. is published: ACS Nano (2026), doi:10.1021/acsnano.6c09076.
+- Khurgin et al.: still arXiv only (2607.02211).
+
+---
+
+## 6. CITATION LISTS FROM THE UNDERMIND SEARCHES (2026-12-09)
+
+**In `Papers/` (core):**
+- Xue 2026 (Nat. Commun.)
+- Khurgin 2026 (arXiv)
+- Dirdal & Skaar 2013 (PRA)
+- Kim 2022 (PRL)
+- Kim 2023 (PRX)
+- Farhi 2026 (PRA 114, 033518)
+- Severs Millard 2026 (ACS Nano)
+- Dorofeenko 2012 (Phys. Usp.)
+- Salfore & Mencagli 2026 (OME)
+- Ismail & Gralak, arXiv:1610.03639: no journal version found; add the arXiv copy
+- Already present before: Novitsky 2023, Lalanne & Wu 2026 (Optica)
+
+**Background: optional, fetch only if the draft cites them.**
+
+From #1 and #2:
+- Ben Soltane et al., Laser Photon. Rev. (2022), "Derivation of the Transient and Steady Optical
+  States from the Poles of the S-Matrix", doi:10.1002/lpor.202200141
+- Loulas et al., Opt. Express 33, 28333 (2025), "Analytic theory of complex-frequency-aided virtual
+  absorption", doi:10.1364/oe.563570
+- Zouros et al., Commun. Phys. (2024), "Anisotropic virtual gain and large tuning of particles'
+  scattering by complex-frequency excitations", doi:10.1038/s42005-024-01772-w
+- Gu et al., Nat. Commun. 13, 7668 (2022), "Transient non-Hermitian skin effect",
+  doi:10.1038/s41467-022-35448-2
+- Guan et al., Nat. Mater. 23, 506 (2024), "Compensating losses in polariton propagation with
+  synthesized complex frequency excitation", doi:10.1038/s41563-023-01787-8
+- Guan et al., arXiv:2604.26628 (2026), "Spectral window engineering for temporal leakage of
+  synthetic gain waveform"
+- Brandstötter, Makris, Rotter, PRB 99, 115402 (2019), "Scattering-free pulse propagation through
+  invisible non-Hermitian media", doi:10.1103/PhysRevB.99.115402
+- Novitsky & Shalin, PRA 108, 053513 (2023), "Virtual perfect absorption in resonant media and
+  their PT-symmetric generalizations", doi:10.1103/PhysRevA.108.053513
+- He, …, Stone, Metamaterials 2026 congress, "Coherent Control of Complex Frequency Wave Scattering
+  via Complex Spectra", doi:10.1109/Metamaterials70235.2026.11718667
+- Ghoshroy, Özdemir, Güney, Opt. Mater. Express 10, 1862 (2020), "Loss compensation in
+  metamaterials and plasmonics with virtual gain"
+- Jones, J. Phys. A (2011), "Analytic results for a PT-symmetric optical structure"
+
+From #3:
+- Bahlouli et al., PRB 72, 094304 (2005), active-slab pole crossing vs length,
+  doi:10.1103/PhysRevB.72.094304
+- Hågenvik & Skaar, JOSA B 32, 1947 (2015), "Fourier–Laplace analysis and instabilities of a gainy
+  slab", doi:10.1364/JOSAB.32.001947
+- Zyablovsky et al. (2011) "Lasing in a gain slab as a consequence of the causality principle";
+  (2012) "Lasing in the photonic crystal"
+- Dorofeenko et al. (2010) conference papers on ε″ < 0 vs Maxwell–Bloch (subsumed by Dorofeenko 2012)
+- Colom, Stout, Bonod, arXiv:2004.03000 (2020), QNM impulse response of an FP slab (lifetime ∝ L)
+- Ben Soltane et al., EPJ Web Conf. (2023), singularity expansion, dispersive FP cavity
+- Lepeshov & Krasnok, Optica (2020), "Virtual optical pulling force", doi:10.1364/optica.391569
+- Sehmi, Langbein, Muljarov, PRB 101, 045304 (2020), resonant states tied to material poles
+- Garea et al., J. Phys. Conf. Ser. (2015), active-slab spontaneous oscillation
+- Baghdasaryan et al. (2024), mirrorless lasing from an amplifying layer
+
+Not obtainable / dropped:
+- Zeng & Zhang, Acta Opt. Sin. 44, 1026019 (2024): Chinese only. Xue 2026 covers the same wording
+  hazard (radiatively stabilised single-resonance gain).
 
 ---
 
