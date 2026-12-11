@@ -440,7 +440,7 @@ def fig_skk_twoline():
 def fig_skk_twoline_params():
     """B8 backup (2x2): a, b = B8 a, d; c, d = per-layer parameters of the two lines,
     eps = 1 + wp1^2/(w0^2 - w^2 - i g1 w) - wp2^2/(w0^2 - w^2 - i g2 w), common w0,
-    g1/2|w''| = 5 (broad), g2/2|w''| = 2 (narrow), wp2^2 = 0.9 (g2/g1) wp1^2 (cfreq_lib.fano2_design;
+    g1/2|w''| = 5 (broad), g2/2|w''| = 2 (narrow), wp2^2 = (g2/g1) wp1^2 = 0.4 wp1^2 (cfreq_lib.fano2_design;
     recomputed here from the stored chi(y), same call as exp_stable_gain.py)."""
     sys.path.insert(0, _HERE)
     import cfreq_lib as cf

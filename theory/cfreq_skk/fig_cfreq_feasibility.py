@@ -660,8 +660,11 @@ def _comsol_raw(chi_im, Ls=1.0):
     return R['t'] - T0 - Ls, np.abs(ec) ** 2
 
 
-def fig_slab_wide():
+def fig_slab_wide(f_tmax=60.0):
     """B3s 2x3 (slide layout, 2026-11-16): rows = loss slab (1 + 0.3i), gain slab (1 - 0.3i).
+    f_tmax > 60 (2026-12-11, advisor item g): panel f only runs to f_tmax, computed with the contour
+    shifted to Im w = -0.9 |Im w_pole| (above the slab's only pole, so exact) to keep double precision
+    past t = 60; saved as B3s4_slab_2x3_f<f_tmax>.png, the original file is untouched.
     col 1: log10 T(w) over complex w (x = material pole, dashed = drive line, star = w_c).
     col 2: the raw powers at the exit face, no division: |E_out(t)|^2 (blue, COMSOL circles) and
            what vacuum would deliver there, |E_inc(t - L/c)|^2 (gray dashed). (The dotted driven-term
@@ -714,18 +717,32 @@ def fig_slab_wide():
 
         Tt = Po[ok] / Pv[ok]; xt = x[ok]
         mk = xt > Ls + 0.5                       # skip the 0/0 at the arrival of the first light
+        if f_tmax > 60 and tgt.imag < 0:          # panel f, long run (shifted contour, exact)
+            csh = 0.9 * abs(pole.imag) * a
+            resp_fn = lambda w: cf.rt(e(w), d, w)['tL']
+            _, o_s = cf.complex_response_shifted(resp_fn, t, ETA, T_ON, T0, c=csh)
+            _, v_s = cf.complex_response_shifted(lambda w: np.exp(1j * w * Ls), t, ETA, T_ON, T0, c=csh)
+            okl = (x > Ls + 0.5) & (x <= f_tmax + 1)
+            T60 = Tt[np.argmin(abs(xt - 60))]           # unshifted synthesis, for the cross-check
+            xt, Tt = x[okl], np.abs(o_s[okl]) ** 2 / np.abs(v_s[okl]) ** 2
+            print(f'B3s f long: T(60) shifted {Tt[np.argmin(abs(xt - 60))]:.6g} vs unshifted {T60:.6g}')
+            mk = np.ones(xt.size, bool)
+            for tr in (60, 100, 150):
+                print(f'B3s f long: T(t={tr}) = {Tt[np.argmin(abs(xt - tr))]:.4g}  (T(w_c) = {Tc:.4g})')
         axt.semilogy(xt[mk], Tt[mk], color=C.C_T, lw=C.LW_THIN, label=r'TMM $\times$ FFT')
         tq2, qc, _ = _comsol_ratio(tgt.imag, Ls); tq2 = tq2 + Ls
         sel = (tq2 >= 1) & (np.abs(np.round(tq2 / 5) * 5 - tq2) < 1e-6)
         axt.plot(tq2[sel], qc[sel] ** 2, marker='o', mfc='none', mec='k', ms=3, mew=0.6, ls='none',
                  label='COMSOL')
         axt.axhline(Tc, color=C.C_T, lw=C.LW_GUIDE, ls=':')
-        axt.set_ylim(1e-3, 1e6); axt.set_ylabel(r'$T(t)$')
+        axt.set_ylim(1e-3, 1e6 if f_tmax <= 60 or tgt.imag > 0 else 1e18); axt.set_ylabel(r'$T(t)$')
         i60 = np.argmin(abs(xt - 60)); j60 = np.argmin(abs(tq - 60))
         print(f'B3s wide {tgt}: T(w_c)={Tc:.4g}; t=60: T={Tt[i60]:.4g}, |E_out|^2 TMM={Po[ok][i60]:.3e} '
               f'COMSOL={pq[j60]:.3e}, |E_inc(t-L)|^2={Pv[ok][i60]:.3e}')
         for ax in (axp, axt):
             ax.set_xlim(0, 60)
+        if f_tmax > 60 and tgt.imag < 0:
+            axt.set_xlim(0, f_tmax)
         axt.text(0.97, 0.06, lab, transform=axt.transAxes, fontsize=6, ha='right')
     for ax in axs[1]:
         ax.set_xlabel(r'time after turn-on ($T_r$)')
@@ -736,7 +753,7 @@ def fig_slab_wide():
         ax.set_title(ttl, fontsize=7)
     C.label_panels(fig, [(ax, l) for ax, l in zip(axs[:, :2].ravel(), 'abde')], dx_in=0.54)
     C.label_panels(fig, [(axs[0][2], 'c'), (axs[1][2], 'f')], dx_in=0.42)
-    C.save(fig, os.path.join(OUT, 'B3s4_slab_2x3.png'))
+    C.save(fig, os.path.join(OUT, 'B3s4_slab_2x3.png' if f_tmax <= 60 else f'B3s4_slab_2x3_f{f_tmax:g}.png'))
 
 
 def fig_drive_delay():
@@ -1008,7 +1025,8 @@ def fig_grow():
 FIGS = {'freq': fig_freq, 'freq_simple': fig_freq_simple, 'eta_zero': fig_eta_zero, 'eta_zero_row': fig_eta_zero_row, 'trunc': fig_trunc,
         'time': fig_time, 'grow': fig_grow, 'single_layer': fig_single_layer, 'slab_td': fig_slab_td,
         'slab_td_t': lambda: fig_slab_td('t'), 'slab_td_raw': lambda: fig_slab_td('raw'),
-        'lens': fig_lens, 'lens_kx': fig_lens_kx, 'lens_angles': fig_lens_angles, 'slab_wide': fig_slab_wide, 'drive_delay': fig_drive_delay}
+        'lens': fig_lens, 'lens_kx': fig_lens_kx, 'lens_angles': fig_lens_angles, 'slab_wide': fig_slab_wide, 'drive_delay': fig_drive_delay,
+        'slab_wide_f150': lambda: fig_slab_wide(150.0)}
 
 if __name__ == '__main__':
     names = sys.argv[1:] or list(FIGS)

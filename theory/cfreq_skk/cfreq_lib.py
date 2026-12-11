@@ -372,13 +372,16 @@ def eps_eit(w, p):
     return 1 + p['wp2'][None, :] * _eit_g(w, p['w0'][None, :], p)
 
 
-def fano2_design(chi, wc, g1=10.0, g2=4.0, frac=0.9, w0_range=(0.6, 1.4), n_grid=4001):
+def fano2_design(chi, wc, g1=10.0, g2=4.0, frac=1.0, w0_range=(0.6, 1.4), n_grid=4001):
     """Per-layer two-line parameters, chi(w) = f1/D1 - f2/D2 with D_i = w0^2 - w^2 - i g_i|b| w
     (common w0), g1 > g2 > 2 in units of |b| -> both poles decay faster than the drive
     (margin g2/2). Real-axis passivity:  Im chi = w [f1 g1/|D1|^2 - f2 g2/|D2|^2] >= 0 for all
     real w  <=>  f2/f1 <= g2/g1 (exact, from |D_i|^2 = X + g_i^2 w^2 with X >= 0).
     The hole depth is fixed, f2 = frac (g2/g1) f1, so passivity holds by construction; then, as in
     eit_design, w0 sets the phase of chi(w_c) and f1 > 0 its size (root-find, least f1 kept).
+    frac = 1.0 since 2026-12-11 (f2/f1 = g2/g1 = 0.40: Im eps = 0 exactly at w = w0 on the real axis,
+    the classical-EIT transparency depth); it was 0.9 (f2/f1 = 0.36) before. Every material pole
+    still decays >= g2/2 = 2x faster than the drive; f1 drops ~20% (B8: max f1 17.0 -> 14.3).
     (A free f2 solved by a 2x2 system per w0 fails as eta -> 0: pure gain is then reachable only
     at the w0 where that system is singular.)"""
     from scipy.optimize import brentq
