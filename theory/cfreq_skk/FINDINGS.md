@@ -698,75 +698,177 @@ One paper: all of the complex-frequency sKK work. Figures come first; their orde
 
 **Before submission:** a full citation audit. Novitsky's thickness relevance nearly slipped through.
 
-## Why Fabry–Pérot poles accumulate at a material pole (2026-12-10)
+## Fabry–Pérot poles of a dispersive slab: chains, circles and ε zeros (rewritten 2026-12-10)
 
-**1. Exact pole condition.** For a homogeneous slab (index n(ω) = √ε(ω), thickness L, vacuum
-outside, c = 1):
+Figure: `figures/chains_overlay.png` (`fig_fp_chains.py`). Builds on "Slowest slab mode vs thickness"
+above (modulus condition, L_th), which it does not repeat.
 
-  t(ω) = (1 − r²) e^{inωL} / (1 − r² e^{2inωL}),  with r(ω) = (n − 1)/(n + 1).
+**Definitions.**
+- *Lorentz term*: one resonance in ε(ω) = ε_∞ + Σⱼ fⱼ/(ω₀ⱼ² − ω² − iγⱼω); fⱼ is its strength
+  (signed).
+- *Single-Lorentz slab* (B7 left): one term, f > 0, Long et al.'s design rule γ = |ω″|.
+- *Two-line slab* (B7_fano2): two terms with a common ω₀. The *broad term* has γ₁ = 10|ω″|,
+  f₁ > 0. The *subtracted (narrow) term* has γ₂ = 4|ω″| and enters as −f₂ < 0
+  (f₂/f₁ = 0.36, passive since f₂/f₁ ≤ γ₂/γ₁).
+- *Material pole* ω_p = Ω − iγ/2, Ω = √(ω₀² − γ²/4): where one term (and ε) → ∞. Decay rate
+  γ/2. Marked × in the maps.
+  - single Lorentz: 0.9997 − 0.025i;
+  - broad: 0.9705 − 0.250i;
+  - subtracted: 0.9972 − 0.100i (units of ω_r).
+- *FP pole* ω_m: a zero of the denominator of t, order m.
+- *Chain*: the FP poles converging on one × as m → ∞. Each × has its own.
+- *A* = f/(2Ω): the coefficient in ε ≈ A/(ω_p − ω) near ω_p. A has the sign of f.
+- *ε_reg*: ε at ω_p minus the singular piece (the background: ε_∞, the other term, and the
+  smooth part of the same term).
+- *Drive line*: Im ω = −|ω″| = −0.05ω_r. ω_r = 2π, c = 1, λ_r = 1.
 
-Poles are the zeros of the denominator:
+**1. Exact pole condition.** t = (1 − r²)e^{inωL}/(1 − r²e^{2inωL}), with r = (n − 1)/(n + 1)
+(Airy formula; Fresnel r at normal incidence). The denominator vanishes when e^{2inωL} = 1/r².
+Taking the log adds 2πi·m (the log is multivalued):
 
-  r(ω)² e^{2in(ω)ωL} = 1  ⇔  n(ω) ω L = mπ − i ln(1/r(ω)),  m = 0, ±1, ±2, …
+  **n(ω) ω L − i ln r(ω) = mπ**   (≡ ω_m = mπ/(nL) + i ln r/(nL) when n is constant)
 
-There is one solution per integer m: the FP order, the round-trip phase 2nωL winding by 2π.
+**2. Non-dispersive slab.** ω_m = mπ/(nL) + i ln r/(nL): an evenly spaced horizontal row
+(spacing π/(nL)), all with one decay rate ln(1/r)/(nL), running off to ω → ∞ (B7n). Under a
+real drive only Re ω_m (peak positions) and the linewidths 2|Im ω_m| matter; under a decaying drive
+the decay rate decides settling.
 
-**2. Non-dispersive slab.** n is constant, so
+**3. Dispersive slab, leading order (the straight ray).** As m → ∞ the left side must → ∞. i·ln r
+stays bounded, so either ω → ∞ (ordinary FP family with n(∞)) or n → ∞ at finite ω, i.e. near a
+material pole.
+- *Near-pole form of ε.* This is a first-order Taylor expansion of the denominator
+  D = ω₀² − ω² − iγω about its zero. D(ω_p) = 0, D′(ω_p) = −2ω_p − iγ = −2Ω and D″ = −2, so
+  exactly D = 2Ω(ω_p − ω) − (ω − ω_p)². Keeping the first term gives ε ≈ A/(ω_p − ω), with
+  relative error |ω − ω_p|/(2Ω). Equivalently: in −(ω − ω_p)(ω − ω_p′) the vanishing factor is
+  kept and the smooth factor is replaced by its value, 2Ω. It is the leading Laurent term; the
+  next one is ε_reg.
+- n ≈ √(A/(ω_p − ω)) → ∞, r → 1, ln r ≈ −2/n → 0. Freezing the bare ω at ω_p gives
+  n(ω_m)ω_pL = mπ, so
 
-  ω_m = [mπ − i ln(1/r)] / (nL),  i.e. Re ω_m = mπ/(nL),  Im ω_m = −ln(1/r)/(nL).
+  **ω_m ≈ ω_p − A (ω_p L / mπ)²**
 
-So m → ∞ sends the poles off to ω → ∞. All share one decay rate (B7n).
+- *Geometry.* One fixed complex number over m², so all the dots sit on a straight line through ×
+  at distances ∝ 1, ¼, ⅑, …, crowding into ×. The 1/m² is the dot spacing, not a curve shape. On a
+  map the crowded dots merge into the streak.
+- *Direction.* The direction of −Aω_p². With ω_p² = |ω_p|²e^{−iα}, α = 2·atan(γ/2Ω):
+  - A > 0: the tail points left, tilted up by α (broad term, α ≈ 29°);
+  - A < 0: it points right, tilted down by α (subtracted term, α ≈ 11°).
+- *Real and imaginary parts.* ω_p² = Ω² − γ²/4 − iγΩ (Im ω_p² = −γ Re ω_p). Using AγΩ = fγ/2:
+  - Re ω_m ≈ Ω − A L²(Ω² − γ²/4)/(mπ)²
+  - **decay rate κ_m ≡ −Im ω_m ≈ (γ/2)(1 − f/k_m²),  k_m = mπ/L**
 
-**3. Dispersive slab.** Infinitely many m can also be fitted *at finite frequency*, wherever
-n(ω)ω → ∞. That happens only at a pole of ε.
-- Near a material pole ω_p: ε(ω) ≈ A/(ω_p − ω), with A the complex residue.
-- So n ≈ √(A/(ω_p − ω)) → ∞.
-- As n → ∞: r → 1, and ln(1/r) ≈ 2/n → 0, so the right side → mπ.
-- Solving n(ω_m) ω_p L ≈ mπ:
+  So κ_m → γ/2. At finite m: f > 0 → slower than the material pole; f < 0 → faster.
+  L and m enter only as k_m, the wavenumber the mode needs. A thicker slab does not move the
+  curve; it only slides the integer dots along it (∝ L more dots per unit length). The tail never
+  moves far from γ/2, so it is not where poles cross the drive line.
 
-  **ω_m ≈ ω_p − A (ω_p L / mπ)²**   (m → ∞)
+**4. Next order: the chain is a circle through ×.** Keep ε ≈ A/(ω_p − ω) + ε_reg:
 
-**4. Consequences.**
-1. The chain converges to ω_p like 1/m², from the side set by arg(A ω_p²). That gives infinitely many
-   poles, and Im ω_m → Im ω_p. Single Lorentz: A real > 0 and Im ω_p² = −γ Re ω_p < 0, so the chain
-   approaches from lower Re ω and from ABOVE (slightly slower decay than γ/2): Im(ω_m − ω_p) ≈
-   Aγ Re ω_p L²/(mπ)² (3.9e-5 at m = 80, matches exact).
-   - If the material pole is above the drive line, some FP poles are too.
-   - This is why the material condition is **necessary**.
-2. ω_p itself is not a pole of t. There n → ∞ and r → 1 (perfect mirror), so t → 0, the dark
-   background around × in the maps.
-3. The low-m end of the chain feels the faces and is L-dependent. Above L_th it is these modes
-   that cross the drive, which is why the material condition is **not sufficient**.
-4. Thicker L pushes the m-th mode FARTHER from ω_p (distance ∝ L²), but the number of modes within
-   any fixed distance d of ω_p grows ∝ L/√d: thicker slabs pack more modes near the pole.
-   [Corrected 2026-12-10; earlier text said "closer at fixed m", which was backwards.]
-5. Polariton picture: the slab samples k = nω ≈ mπ/L. Large k exists only on the flat,
-   matter-like branch at ω_p.
+  **ω_m ≈ ω_p − A / (s_m − ε_reg),  s_m = (mπ/(ω_pL))²**
 
-**Check (2026-12-10).** Single-Lorentz slab: ε = 1 + ω_pl²/(ω₀² − ω² − iγω), ω₀ = 2π, γ = 0.5, plasma frequency ω_pl = π
-(not the material pole; ω_p = −iγ/2 + √(ω₀² − γ²/4) = 6.2782 − 0.25i, A = ω_pl²/(2√(ω₀² − γ²/4)) = 0.786), L = 1, c = 1. Exact
-poles by root-finding (residual < 1e-10):
+- The s_m lie on a straight ray. Subtracting ε_reg shifts it, and z → 1/z maps a line that misses
+  the origin onto a circle through the origin. So the FP poles lie on a circle through ×, tangent
+  there to the straight ray of §3.
+- **Diameter = |A|·|ω_p|²/|Im(ε_reg ω_p²)|.** The bulge is toward the real axis when
+  A·Im(ε_reg ω_p²) < 0.
+  - subtracted term: 0.069ω_r. A small circle, so the visible curl; top at −0.031ω_r
+    (decay 0.63|ω″|), above the drive line;
+  - broad term: 0.64ω_r, so it looks straight in the window;
+  - single Lorentz: 0.15ω_r, but see §5.
+- **The circle does not depend on L.** L only sets where the integer-m dots sit on it.
+- It is the near-× form of the L → ∞ pole curve Im k(ω) = 0 (n²ω_p² real ⇔ Im(nω_p) = 0).
+- *Simple estimate for the subtracted term* (small tilt). D₁(ω_p2) = −(γ₁ − γ₂)(γ₂/2 + iΩ), so
+  Im ε_reg ≈ f₁/(Ω(γ₁ − γ₂)) (0.910 vs exact 0.901). Bulge height h ≈ (f₂/f₁)(γ₁ − γ₂)/2:
+  0.054ω_r vs exact 0.069 (the tilt adds about 25%). Hence the top decay rate is
+  κ_top ≈ γ₂/2 − (f₂/f₁)(γ₁ − γ₂)/2 = 0.92|ω″| (exact 0.63|ω″|). A deeper hole (larger f₂/f₁) or
+  a wider spread γ₁ − γ₂ (less background loss at the subtracted pole) gives a bigger bulge.
 
-| m | 5 | 10 | 20 | 40 | 80 |
+**5. Where the near-pole formulas fail: face leakage.** Both drop i·ln r = i ln|r| − arg r. Since
+ln|r| < 0, keeping it adds decay: leakage through the faces. It matters at low m and in thin slabs
+(n ≈ 1, |r| small), and pulls the exact chain inside the circle. As L → ∞ the chain → circle.
+Broad term, 1λ, Im ω_m/ω_r by approximation:
+
+| m | circle | + full ω | + full ω + leakage | true ε, no leakage | exact |
 |---|---|---|---|---|---|
-| m²\|ω_m − ω_p\| | 3.569 | 3.250 | 3.170 | 3.151 | 3.146 |
+| 4 | −0.224 | −0.228 | −0.235 | −0.229 | −0.236 |
+| 3 | −0.176 | −0.205 | −0.236 | −0.210 | −0.235 |
 
-Prediction: \|A\|(\|ω_p\|L/π)² = 3.144. The law holds, with O(1/m) corrections.
+Leakage is the main error and freezing ω the second; the constant-background model itself is fine.
+This is why the 1λ broad chain bends down while its circle bends up. For the single-Lorentz slab
+the background is nearly vacuum (ε_reg = 1.004, r ≈ 0), so the circle fails at low m. Its chain
+stays within 0.002ω_r of × for m ≥ 5 and is invisible on the map.
 
-**Real and imaginary parts (2026-12-10).** Lorentz line with signed weight f: ω_p = Ω − iγ/2,
-Ω = √(ω₀² − γ²/4), A = f/(2Ω), ω_p² = Ω² − γ²/4 − iγΩ. Then
-  Re ω_m ≈ Ω − A L² (Ω² − γ²/4)/(mπ)²,   Im ω_m ≈ −γ/2 + A γ Ω L²/(mπ)².
-A > 0 (ordinary line): the chain decays slightly SLOWER than the line and approaches from below in
-frequency. A < 0 (subtracted line of the two-line medium): FASTER, approaching from above.
+**6. Zeros of ε also collect FP poles, but finitely many.** At a zero ω_z (two-line: 1.087 − 0.272i,
+the dark spot in B7_fano2_eps_map a), n → 0 and r → −1: again a near-perfect mirror.
+- ω_z itself is not a pole. Numerator and denominator both vanish ∝ n, and t → 2/(2 − iω_zL),
+  which is finite.
+- Nearby, ln r ≈ iπ − 2n gives n(ωL − 2i) = kπ. With ε ≈ B(ω − ω_z) (B = dε/dω = 1.59 + 0.42i):
 
-**Check on the deck media (2026-12-10).** B7 slab, ε(ω_c) = 1 − 0.3i, η = 0.05, L = 1λ_r; exact
-roots of nωL − i ln r = mπ (continuous branch of n), ratio (exact − ω_p)/(pred − ω_p):
+  ω_k ≈ ω_z + n_k²/B,  n_k = kπ/(ω_zL − 2i),  k = 1, 2, …
 
-| line | ω_p/ω_r | A | m = 5 | 10 | 20 | 40 | 160 |
-|---|---|---|---|---|---|---|---|
-| Long single line | 0.9997 − 0.0250i | +0.047 | 1.17+0.14i | 1.04 | 1.01 | 1.003 | 1.000 |
-| two-line broad (+) | 0.9705 − 0.2500i | +0.882 | 1.14+0.11i | 1.04 | 1.01 | 1.002 | 1.000 |
-| two-line narrow (−) | 0.9972 − 0.1000i | −0.309 | 1.14+0.31i | 1.05 | 1.01 | 1.003 | 1.000 |
+  Matches the 5λ poles to ≲ 0.003ω_r for k ≤ 4.
+- Small n needs small k (k ≪ 2L/λ), so the run is finite (∝ L). It crowds toward ω_z as k
+  decreases, not as m → ∞. Residues ∝ n² (5.8e-4, 2.5e-3, 6.0e-3, 1.2e-2 for k = 1–4), so the
+  closest poles are invisible.
+- Decay ≈ |Im ω_z| = 5.4|ω″|: harmless.
+- Pole ↔ n → ∞ ↔ r → +1 ↔ infinite chain; zero ↔ n → 0 ↔ r → −1 ↔ finite run.
 
-The narrow (subtracted) line's chain sits below its pole (Im ω_m/ω_r = −0.100093 at m = 20), as the
-sign of A predicts. The Long line's chain sits at ≈ −0.025ω_r, above the drive line at −0.05ω_r.
+**7. Check on the deck media** (B7 slab, ε(ω_c) = 1 − 0.3i, η = 0.05). "Exact" = root of §1 with
+no approximation. Error = |formula − exact| / |exact − ω_p|.
+
+| material pole (L) | m | exact ω_m/ω_r | ray error | circle error |
+|---|---|---|---|---|
+| single Lorentz (1λ) | 5 | 0.9983 − 0.0251i | 19% | 13% |
+| | 10 | 0.9994 − 0.0250i | 4.7% | 2.7% |
+| | 20 | 0.9996 − 0.0250i | 1.2% | 0.6% |
+| | 40 | 0.9997 − 0.0250i | 0.3% | 0.2% |
+| broad (1λ) | 5 | 0.9468 − 0.2398i | 16% | 15% |
+| | 10 | 0.9653 − 0.2473i | 4.1% | 3.1% |
+| | 20 | 0.9692 − 0.2493i | 1.0% | 0.7% |
+| | 40 | 0.9702 − 0.2498i | 0.3% | 0.2% |
+| subtracted (1λ) | 5 | 1.0065 − 0.0994i | 29% | 13% |
+| | 10 | 0.9992 − 0.1003i | 7.2% | 2.7% |
+| | 20 | 0.9977 − 0.1001i | 1.8% | 0.7% |
+| | 40 | 0.9973 − 0.1000i | 0.5% | 0.2% |
+| subtracted (5λ) | 5 | 0.9648 − 0.0642i | 490% | 10% |
+| | 10 | 1.0070 − 0.0379i | 130% | 10% |
+| | 20 | 1.0135 − 0.0987i | 35% | 4.6% |
+| | 40 | 1.0005 − 0.1005i | 8.9% | 1.1% |
+
+At 5λ the subtracted chain's poles m = 7–11 lie above the drive line (Im = −0.047 to −0.037ω_r):
+these are the poles that make B7_fano2_thick grow.
+
+**8. Consequences.**
+1. κ_m → γ/2 whatever the sign of f. A material pole above the drive line therefore drags
+   infinitely many FP poles above it: the material condition is **necessary**.
+2. The low-m part of each chain (circle bulge, leakage) is L-dependent and can cross the drive
+   line even when × is below it: **not sufficient**.
+3. × is not a pole of t: r → 1 there, t → 0 (dark background).
+4. Polariton picture: the slab samples k ≈ mπ/L; large k exists only on the matter-like branch
+   at ω_p.
+
+**9. What puts FP poles above the drive line (exact).** From "Slowest slab mode vs thickness":
+every pole lies on the modulus curve L·Im k(ω) = ln|r(ω)|. On the drive line ω = x − i|ω″| this
+gives a per-frequency threshold
+
+  **L_th(x) = ln(1/|r|)/g,  g = −Im k = |ω″|·Re n − x·Im n**
+
+- g is gain minus loss: "virtual gain" from the drive's decay (vacuum already has g = |ω″|)
+  minus material absorption. ln(1/|r|) is the mirror loss. This is a laser threshold.
+- The slab's threshold is min over x (first touch; actual crossing within about one FSR).
+  - Two-line: min 2.01λ at x = 0.993ω_r (2.09λ at ω_c).
+  - Off resonance the medium is near vacuum: g ≈ |ω″|, |r| ~ 0.005–0.06, so L_th ≈ 10–25λ (0.3ω_r:
+    10λ; 2–3ω_r: 19–24λ). Not reached by our slabs.
+- Virtual gain at ω_c (g(ω_c) > 0) plus passivity forces the curve Im k = 0 between ω_c and the
+  real axis, so L_th is always finite for a virtual-gain slab. Near the subtracted pole that curve
+  is the §4 circle.
+- Knobs:
+  - L sets leakage and dot density;
+  - g (how much virtual gain) and |r| (face contrast) set L_th;
+  - f₂/f₁ and γ₁ − γ₂ set the bulge (§4);
+  - γ₂/2 > |ω″| is the necessary floor.
+- Reflectionless faces (|r| → 0, sKK) push L_th → ∞, consistent with the B8 pole check.
+- Refinement of "Slowest slab mode" item 5 ("stable for all L requires g ≤ 0"): this must hold at
+  every frequency on the drive line. Any Lorentz medium tends to vacuum far from resonance
+  (g → |ω″| > 0), so strictly no homogeneous slab is stable at all L; the far-off thresholds are
+  just large (≥ 10λ here).
