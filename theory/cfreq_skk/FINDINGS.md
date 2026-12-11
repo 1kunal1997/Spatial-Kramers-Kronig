@@ -442,6 +442,20 @@ Reminder: be ready to answer "why is the oscillator resonance not at the drive f
 - EIT and the sKK stacks: each layer's ω₀ is solved in the same way to hit that layer's χ(ω_c), so the ω₀
   spread across layers (B8 EIT: 0.86–1.14 a) is the design, not a mistake.
 
+## TO REVISIT (Kunal): branch cuts / ω₀ jumps in the two-line Lorentz parameters (2026-12-11)
+Reminder: understand why the per-layer ω₀(y) of the two-line sKK stack jumps (B8b, advisor item i).
+Start from "Lens replication + two-line ω₀ jumps" below: with γ₁, γ₂ fixed and one shared ω₀, the
+phase of χ(ω_c) a layer can reach winds only ≈1.4 turns as ω₀ sweeps, while the target's arg χ(y)
+winds ≈1.87 turns across the profile, so ω₀(y) must hop to another solution at least once.
+
+## TO REVISIT (Kunal): the two-line medium vs EIT (2026-12-11)
+Reminder: the two-line χ = f₁/D₁ − f₂/D₂ is the partial-fraction form of two coupled oscillators.
+At the passivity limit f₂/f₁ = γ₂/γ₁ it is exactly classical EIT (lossy bright oscillator coupled to a
+lossless dark one; "External review triage" item 1). Our design sits at 0.9 of that limit, which is
+not standard EIT. Decide whether to design at the limit (literally EIT, easy to defend to a referee).
+Reading: Alzar, Martinez, Nussenzveig, Am. J. Phys. 70, 37 (2002), classical EIT with two masses
+and springs (short).
+
 ## Slowest slab mode vs thickness: analytic law (2026-11-14; `exp_slab_poles.py` → B7_pole_vs_thickness.png)
 Homogeneous slab in vacuum, ε(ω_c) = 1 − 0.3i, η = 0.05. Here k(ω) = n(ω)ω/c and r(ω) = (n − 1)/(n + 1).
 1. **Exact pole condition:** r(ω)² e^{2ik(ω)L} = 1.

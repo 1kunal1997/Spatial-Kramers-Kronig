@@ -130,3 +130,15 @@ so the loss/gain may not matter. Status: **partial**.
 - EIT results.
 - Thickness results (B7_pole_vs_thickness, B7_fano2_thick), including the B8 pole check:
   the reflectionless stack has no FP poles near the drive.
+
+## Other pre-draft TODOs (agreed 2026-12-11)
+
+- **Oblique incidence, two-line sKK unit transmission (must).** Settled time-domain value at each
+  angle (s and p), against the ω_c prediction, to show the all-angle property survives. B9 did
+  angles only for EIT layers and the simple one-way target, time domain at 3 angles; nothing yet for
+  the two-line unit-transmission stack. Optionally the same for B10 (Longhi), whose all-angle check
+  is frequency-domain only.
+- **Time domain at 2–3λ** for the homogeneous two-line slab, right at L_th (only 1λ and 5λ run).
+
+**Later (not for the first draft):** COMSOL eigenfrequency check of the slab poles; finite
+observation-window bound; B10 at Θ = 2.5k₀ and η = 0.01; Drude-media residue check.
