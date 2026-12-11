@@ -245,9 +245,6 @@ no realization or proposal identified."
   - **Cite for the passivity of the subtracted-line medium.**
 
 **New citations (not in sections 1–4):**
-- Ben Soltane et al., "Derivation of the Transient and Steady Optical States from the Poles of the
-  S-Matrix", Laser Photon. Rev. (2022), doi:10.1002/lpor.202200141. Background for the
-  pole-vs-drive criterion. Not read.
 - He, …, Stone, "Coherent Control of Complex Frequency Wave Scattering via Complex Spectra",
   Metamaterials 2026 congress, doi:10.1109/Metamaterials70235.2026.11718667. Abstract-level only;
   probably peripheral.
@@ -301,7 +298,6 @@ Verdict: **the pieces exist; the combination does not.**
 - Lepeshov & Krasnok, Optica (2020), "Virtual optical pulling force", doi:10.1364/optica.391569:
   CF virtual gain tied to the FP poles of a fixed-thickness slab.
 - Colom, Stout, Bonod, arXiv:2004.03000: QNM impulse response of an FP slab.
-- Ben Soltane et al. 2022/2023: S-matrix poles → transient + steady state, dispersive FP cavity.
 - Loulas 2025: exact CF time-domain theory for dielectric plates. Closest slab-under-CF paper;
   abstract only.
 
@@ -338,8 +334,6 @@ Verdict: **the pieces exist; the combination does not.**
 **Background: optional, fetch only if the draft cites them.**
 
 From #1 and #2:
-- Ben Soltane et al., Laser Photon. Rev. (2022), "Derivation of the Transient and Steady Optical
-  States from the Poles of the S-Matrix", doi:10.1002/lpor.202200141
 - Loulas et al., Opt. Express 33, 28333 (2025), "Analytic theory of complex-frequency-aided virtual
   absorption", doi:10.1364/oe.563570
 - Zouros et al., Commun. Phys. (2024), "Anisotropic virtual gain and large tuning of particles'
@@ -369,7 +363,6 @@ From #3:
   (2012) "Lasing in the photonic crystal"
 - Dorofeenko et al. (2010) conference papers on ε″ < 0 vs Maxwell–Bloch (subsumed by Dorofeenko 2012)
 - Colom, Stout, Bonod, arXiv:2004.03000 (2020), QNM impulse response of an FP slab (lifetime ∝ L)
-- Ben Soltane et al., EPJ Web Conf. (2023), singularity expansion, dispersive FP cavity
 - Lepeshov & Krasnok, Optica (2020), "Virtual optical pulling force", doi:10.1364/optica.391569
 - Sehmi, Langbein, Muljarov, PRB 101, 045304 (2020), resonant states tied to material poles
 - Garea et al., J. Phys. Conf. Ser. (2015), active-slab spontaneous oscillation
@@ -421,18 +414,6 @@ Undermind: found in #1 (r = 0.556) and #3 (r = 0.496), both below the r = 1 rele
 so it fell into background and was not in the section-6 optional lists (which took only the hits
 I judged relevant to the search goals). Fair ranking for those goals (no virtual gain, no settling
 issue); none of the three searches asked for the origin of the settling criterion.
-Related, already in section 6 optional list (from #1/#2): Ben Soltane et al., LPR 2022, "Derivation
-of the transient and steady optical states from the poles of the S-matrix" — consider at the audit.
-  Checked 2026-12-10: closed access (OpenAlex: closed; HAL hal-04415569 is metadata only). Same
-  content is Chapter 2 of Ben Soltane's PhD thesis (Aix-Marseille, 2024, theses.fr/2024AIXM0374,
-  CC BY-NC-ND, open). Contents: symmetric FP slab; exact lossless poles and residues (our
-  non-dispersive formula); §2.3.4 "From transient to permanent regime" under a causal REAL sinusoid
-  (resonant states only in the transient); §2.4 dispersive gold slab (Drude + 2 Lorentz), poles
-  found numerically, "infinite number of poles", high-frequency poles treated as lossless
-  n = √ε∞. No complex-frequency drive, no virtual gain, no asymptotic law for poles accumulating at
-  a material pole. Use: cite for the FP-slab pole expansion and the transient/permanent split of a
-  slab's response; it is not a precursor for the accumulation law (Ismail & Gralak, Sehmi et al.
-  remain those).
 
 ---
 
