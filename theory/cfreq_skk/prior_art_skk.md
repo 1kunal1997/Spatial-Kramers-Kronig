@@ -367,6 +367,10 @@ New in this sweep:
 
    Grep each for "Kramers", "graded", "reflectionless", "one-way", "invisib" and for dispersive models
    in the pulse simulations. These are the only plausible residual scoops.
+   **Checked 2026-12-10 (grep only, PDFs now in Papers/):** Kim–Krasnok–Alù 2025 has no "Kramers";
+   its "reflectionless" hits are Stone's reflectionless scattering modes. Horsley–Artoni–La Rocca
+   2016 and Horsley–Longhi 2017 have no complex-frequency excitation (the latter's time dependence is
+   a moving potential). No scoop. Horsley–Longhi AJP 2017 still not obtained (optional).
 6. **OPEN QUESTIONS.**
    - Does Li 2020's supplementary material contain a distributed or transmission-line version that
      approaches a "medium"? Main text only was read; the SI was not.
