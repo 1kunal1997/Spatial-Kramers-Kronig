@@ -180,7 +180,7 @@ The closest complex-frequency analogue of one-way virtual gain is Gu et al., Nat
 
 These are ranked by risk.
 
-1. **Kim, Krasnok, Alù, "Complex-frequency excitations in photonics and wave physics", Science 387, eado4128 (2025).** Closed access: Semantic Scholar and OpenAlex list no open-access copy, and ResearchGate returns 403. I read only the abstract. This is the most likely single place for a general strip-pole statement, or a remark on multi-resonance media. **Check it through the Rice library before submission.**
+1. **Kim, Krasnok, Alù, "Complex-frequency excitations in photonics and wave physics", Science 387, eado4128 (2025).** Closed access: Semantic Scholar and OpenAlex list no open-access copy, and ResearchGate returns 403. I read only the abstract. This is the most likely single place for a general strip-pole statement, or a remark on multi-resonance media. **Check it through the Rice library before submission.** → RESOLVED 2026-12-10: PDF now in Papers/; settling statement is p. 3 Eq. 2 (single-mode CMT); see section 7.
 2. Published (paywalled) versions of Guan Nat. Phys. 2026 and Guan Science 2023. I read the preprints only; wording may differ.
 3. Supplementary material of Li 2020, Kozlov 2026 (SI Notes 4–5) and Xue 2026.
 4. Not opened:
@@ -378,6 +378,39 @@ From #3:
 Not obtainable / dropped:
 - Zeng & Zhang, Acta Opt. Sin. 44, 1026019 (2024): Chinese only. Xue 2026 covers the same wording
   hazard (radiatively stabilised single-resonance gain).
+
+---
+
+## 7. SETTLING CRITERION: WHAT TO CITE (2026-12-10)
+
+Statement used in the paper: "the quasi-steady state is observable only if the drive decays
+slower than every mode (every pole of t, r)". Treat it as a standard property of linear response
+(Laplace transform); no single original paper. Placement and exact citations decided after the draft.
+
+Terminology to adopt (from both papers below): **quasi-steady state** (response at ω_c) and
+**transient** (free-mode response). Our "strip-pole condition" was private shorthand; do not use it.
+
+Where it is stated (both read in full on 2026-12-10, PDFs in Papers/):
+- **Kim, Krasnok, Alù, Science 387, eado4128 (2025)** — the review. p. 3, col. 3, Eq. 2:
+  r(t) = r_qs + r_ts(t), r_ts = −e^{−Z t}·2γ_ex/Z, Z = (γ_ex + γ_in) + ω_i + i(ω₀ − ω_r).
+  Single-port, single-mode CMT. The transient (relative to the input) dies only if
+  γ_ex + γ_in > |ω_i|, i.e. mode decays faster than the drive; text says CF drives "may produce a
+  dominant or even diverging transient that may mask the quasi-steady-state response" and that tuning
+  ensures "the quasi-steady-state response dominates". Condition is implicit in the formula, not
+  stated as an inequality. Eq. 2 is taken from their ref. 80 (Hinney 2024).
+- **Lalanne & Wu, Optica 13, 1377 (2026)**, §5, Eq. 6 (QNM expansion, any resonator, many modes):
+  states the inequality explicitly — quasi-steady state observable only if
+  "|Im(ω)| < |Im(ω̃_m)|, for all m" (dominant modes). Also notes ω ≈ ω̃_m gives transient and
+  quasi-steady state of equal size and opposite phase. Cites Kim 2022, Ra'di 2020, Hinney 2024 for
+  the question.
+- Complex-frequency context (cite generally): Li PRL 2020 (virtual PT, circuit transients),
+  Kim PRL 2022, Xue Nat. Commun. 2026 (experiment, settling vs threshold).
+
+Suggested use: review (+ Hinney 2024 as the source of Eq. 2) for the single-resonator statement and
+the terminology; Lalanne & Wu for the explicit multi-mode inequality, which is the form we need
+(infinitely many FP poles). Hinney 2024 is not in Papers/ (paywalled; came from the review's ref list
+and from section 2's "not opened" list, not a new search). Decide whether to add it at the
+citation audit.
 
 ---
 
