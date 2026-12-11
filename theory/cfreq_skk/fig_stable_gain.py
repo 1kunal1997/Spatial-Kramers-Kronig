@@ -10,6 +10,9 @@
   python theory/cfreq_skk/fig_stable_gain.py eps_map      # |eps(w)| vs |t(w)| maps (B7_{eit,fano2}_eps_map)
   python theory/cfreq_skk/fig_stable_gain.py pole_vs_L    # highest slab pole vs thickness (B7_pole_vs_thickness)
   python theory/cfreq_skk/fig_stable_gain.py longhi       # B10: Longhi 2016 bidirectional target (data/longhi_bidir.npz)
+  python theory/cfreq_skk/fig_stable_gain.py oblique      # B11: oblique incidence, time domain (data/oblique_td.npz)
+  python theory/cfreq_skk/fig_stable_gain.py oblique_longhi  # B11b: the same for the Longhi stack
+  python theory/cfreq_skk/fig_stable_gain.py threshold    # B7_fano2_threshold: slab at 1-5 lam (data/slab_threshold.npz)
 slab_thick / eps_map / pole_vs_L and the two-line B7 maps read data/slab_poles.npz (exp_slab_poles.py).
 """
 import sys, os, json
@@ -571,12 +574,97 @@ def fig_longhi():
     C.save(fig, os.path.join(OUT, 'B10_fano2_longhi_bidir.png'))
 
 
+def fig_oblique(sname='b8'):
+    """B11 (2026-12-11): oblique incidence in the time domain, data/oblique_td.npz (exp_oblique_td.py).
+    sname 'b8': B8's unit-transmission stack; 'b10': B10's Longhi stack (two-line only).
+    a, b: s and p. Lines = frequency domain at w_c (R_L solid green, R_R dashed green, T blue; the same
+    for every realisation of the target). Filled markers = two-line layers in the time domain at
+    t = 150 T_r; gray crosses = single-Lorentz layers at t = 85 T_r (b8 only).
+    c, d (b8 only): R_L(t), R_R(t), T(t) at 80 deg, s-pol, two-line (c) and single Lorentz (d);
+    dotted = the w_c values."""
+    Q = np.load(os.path.join(_HERE, 'data', 'oblique_td.npz')); QM = json.loads(str(Q['meta']))
+    has_lor = f'{sname}_lorentz_s' in Q.files
+    nr = 2 if has_lor else 1
+    fig, axs, _ = C.panel_grid(nr, 2, margin_l=0.47, margin_t=C.LAYOUT_PAD_IN + 0.16,
+                               row_gap=C.XLABEL_H_IN + C.GAP_WS_IN + 0.16)
+    axs = np.atleast_2d(axs)
+    thf, th = np.array(QM['angles_fd']), np.array(QM['angles'])
+    for ax, pol in zip(axs[0], ('s', 'p')):
+        fd = Q[f'{sname}_fd_{pol}']
+        for j, (col, ls, lab) in enumerate(((C.C_R, '-', r'$R_L$'), (C.C_R, '--', r'$R_R$'), (C.C_T, '-', r'$T$'))):
+            ax.semilogy(thf, fd[:, j], color=col, ls=ls, lw=C.LW_MAIN, label=lab)
+            ax.plot(th, Q[f'{sname}_fano2_{pol}'][:, 3 + j], marker='o', color=col, ms=3.2, ls='none',
+                    mfc=col if ls == '-' else 'w')
+            if has_lor:
+                ax.plot(th, Q[f'{sname}_lorentz_{pol}'][:, 3 + j], marker='x', color=C_GRAY, ms=3.2, ls='none')
+        ax.set_xlim(0, 85); ax.set_ylim(1e-13 if sname == 'b8' else 1e-14, 1e8 if has_lor else 1e5)
+        ax.set_xlabel('angle of incidence (deg)'); ax.set_ylabel(r'$R_L,\ R_R,\ T$')
+        ax.set_title(f'{pol}-polarisation', fontsize=7)
+    ax = axs[0][0]
+    ax.plot([], [], marker='o', color='k', ms=3.2, ls='none', label='two-line, time domain')
+    if has_lor:
+        ax.plot([], [], marker='x', color=C_GRAY, ms=3.2, ls='none', label=r'single Lorentz, $t=85\,T_r$')
+    ax.legend(loc='upper center', fontsize=4.5, ncol=3, columnspacing=0.8, handlelength=1.6)
+    if has_lor:
+        t = Q[f'{sname}_fano2_t']
+        for ax, nm, ttl in ((axs[1][0], 'fano2', 'two-line layers, 80 deg (s)'),
+                            (axs[1][1], 'lorentz', 'single Lorentz layers, 80 deg (s)')):
+            i80 = list(th).index(80.0)
+            m = (t > 1) & (t < (155 if nm == 'fano2' else np.log(1e12) / (2 * np.pi * 0.05)))
+            for j, (k, col, ls, lab) in enumerate((('rL', C.C_R, '-', r'$R_L$'), ('rR', C.C_R, '--', r'$R_R$'),
+                                                   ('tauL', C.C_T, '-', r'$T$'))):
+                ax.semilogy(t[m], Q[f'{sname}_{nm}_s80_{k}'][m] ** 2, color=col, ls=ls, lw=C.LW_MAIN, label=lab)
+                ax.axhline(Q[f'{sname}_{nm}_s'][i80, j], color=col, ls=':', lw=C.LW_GUIDE)
+            ax.set_xlim(0, 155 if nm == 'fano2' else 88); ax.set_ylim(1e-12, 1e3)
+            ax.set_xlabel(r'time after turn-on ($T_r$)'); ax.set_ylabel(r'$R_L,\ R_R,\ T$')
+            ax.set_title(ttl, fontsize=7); ax.legend(loc='center right', fontsize=5)
+    C.label_panels(fig, [(ax, l) for ax, l in zip(axs.ravel(), 'abcd')])
+    C.save(fig, os.path.join(OUT, 'B11_oblique_td.png' if sname == 'b8' else 'B11b_oblique_td_longhi.png'))
+    for pol in ('s', 'p'):
+        A_ = Q[f'{sname}_fano2_{pol}']
+        print(f'B11 {sname} {pol}: two-line time domain 0-80 deg: R_L in [{A_[:, 3].min():.2e}, {A_[:, 3].max():.2e}], '
+              f'R_R in [{A_[:, 4].min():.3g}, {A_[:, 4].max():.3g}], T in [{A_[:, 5].min():.6f}, {A_[:, 5].max():.6f}]; '
+              f'poles above drive: {Q[f"{sname}_fano2_{pol}_nabove"].max():g}')
+
+
+def fig_threshold():
+    """B7_fano2_threshold (2026-12-11): the homogeneous two-line slab (eps(w_c) = 1 - 0.3i) around its
+    Fabry-Perot threshold. a: Im of the highest slab pole vs L (exp_slab_poles sweep), drive line,
+    exact threshold L* (bisection), the six thicknesses of b (markers). b: T(t)/T(w_c) for those L
+    (exp_slab_threshold.py; each curve stops where its shifted synthesis leaves double precision)."""
+    Q = np.load(os.path.join(_HERE, 'data', 'slab_threshold.npz')); QM = json.loads(str(Q['meta']))
+    fig, axs, _ = C.panel_grid(1, 2, margin_l=0.47)
+    ax_a, ax_b = axs[0]
+    L = P['sweep_L']
+    ax_a.plot(L, P['sweep_top_fano2'].imag, color=C.C_T, lw=C.LW_MAIN)
+    ax_a.axhline(-ETA_SLAB, color='k', lw=C.LW_GUIDE, ls='--')
+    ax_a.text(5.9, -ETA_SLAB + 0.0012, 'drive', fontsize=6, ha='right')
+    ax_a.axvline(QM['L_star'], color=C_GRAY, lw=C.LW_GUIDE, ls=':')
+    ax_a.text(QM['L_star'] + 0.1, -0.075, rf"$L^*={QM['L_star']:.3f}\lambda_r$", fontsize=6, color=C_GRAY)
+    cols = plt.get_cmap('viridis')(np.linspace(0, 0.9, len(QM['Ls'])))
+    for Lx, col in zip(QM['Ls'], cols):
+        ax_a.plot([Lx], [QM[f'L{Lx:g}']['top_pole'][1]], marker='o', color=col, ms=4, ls='none')
+    ax_a.set_xlim(0, 6); ax_a.set_ylim(-0.08, -0.025)
+    ax_a.set_xlabel(r'slab thickness $L/\lambda_r$'); ax_a.set_ylabel(r'Im $\omega/\omega_r$ of slowest mode')
+    t = Q['t']
+    for Lx, col in zip(QM['Ls'], cols):
+        y = Q[f'T_L{Lx:g}']; m = np.isfinite(y) & (t > 1)
+        ax_b.semilogy(t[m], y[m], color=col, lw=C.LW_MAIN, label=rf'${Lx:g}\lambda_r$')
+    ax_b.axhline(1, color='k', lw=C.LW_GUIDE, ls=':')
+    ax_b.set_xlim(0, 1000); ax_b.set_ylim(1e-2, 1e12)
+    ax_b.set_xlabel(r'time after turn-on ($T_r$)'); ax_b.set_ylabel(r'$T(t)\,/\,T(\omega_c)$')
+    ax_b.legend(loc='upper right', fontsize=5, ncol=2)
+    C.label_panels(fig, [(ax_a, 'a'), (ax_b, 'b')])
+    C.save(fig, os.path.join(OUT, 'B7_fano2_threshold.png'))
+
+
 FIGS = {'slab': lambda: (fig_slab('eit'), fig_slab('fano2')), 'skk': fig_skk, 'angle': fig_angle,
         'skk_fano2': fig_skk_twoline, 'skk_fano2_params': fig_skk_twoline_params, 'slab_noFDTD': lambda: fig_slab('fano2', fdtd=False),
         'slab_wide': lambda: fig_slab('fano2', fdtd=False, wide=True),
         'slab_thick': lambda: (fig_slab_thick('eit'), fig_slab_thick('fano2')),
         'eps_map': lambda: (fig_eps_map('eit'), fig_eps_map('fano2')), 'pole_vs_L': fig_pole_vs_L,
-        'longhi': fig_longhi}
+        'longhi': fig_longhi, 'oblique': fig_oblique, 'oblique_longhi': lambda: fig_oblique('b10'),
+        'threshold': fig_threshold}
 if __name__ == '__main__':
     for nm in (sys.argv[1:] or list(FIGS)):
         FIGS[nm]()

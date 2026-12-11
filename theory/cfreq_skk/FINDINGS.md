@@ -437,7 +437,7 @@ Reminder: be ready to answer "why is the oscillator resonance not at the drive f
 - Two lines sharing one ω₀ (fano2: γ₁ = 10b, γ₂ = 4b): the real parts Xₙ = ω₀² − a² + b² − γₙb
   can't both vanish, so the weighted sum must: (f₁/|D₁|²)X₁ − (f₂/|D₂|²)X₂ = 0.
   With f₂/f₁ = 0.36, |D₁| ≈ 8ab and |D₂| ≈ 2ab, this gives ω₀² = a² + 1.74b², so
-  ω₀ = 1.0022a at η = 0.05.
+  ω₀ = 1.0022a at η = 0.05. (At f₂/f₁ = 0.40, since 2026-12-11: ω₀² = a² + 1.89b², ω₀ = 1.0024a.)
 - It is an O(η²) correction (it vanishes as b → 0), not a detuning knob.
 - EIT and the sKK stacks: each layer's ω₀ is solved in the same way to hit that layer's χ(ω_c), so the ω₀
   spread across layers (B8 EIT: 0.86–1.14 a) is the design, not a mistake.
@@ -449,6 +449,7 @@ phase of χ(ω_c) a layer can reach winds only ≈1.4 turns as ω₀ sweeps, whi
 winds ≈1.87 turns across the profile, so ω₀(y) must hop to another solution at least once.
 
 ## TO REVISIT (Kunal): the two-line medium vs EIT (2026-12-11)
+**RESOLVED 2026-12-11:** design switched to the limit f₂/f₁ = 0.40 ("Pre-draft runs" item 0).
 Reminder: the two-line χ = f₁/D₁ − f₂/D₂ is the partial-fraction form of two coupled oscillators.
 At the passivity limit f₂/f₁ = γ₂/γ₁ it is exactly classical EIT (lossy bright oscillator coupled to a
 lossless dark one; "External review triage" item 1). Our design sits at 0.9 of that limit, which is
@@ -602,7 +603,8 @@ A separate claude.ai session (literature only: no code, plots or numbers) listed
   by passing γ < 2b, i.e. the gain that makes it diverge.
 - **Two-line gain window (on resonance, a ≫ b).** Im χ(ω_c) ∝ (γ₁ − 2b)⁻¹ − ρ(γ₂ − 2b)⁻¹ with ρ = f₂/f₁;
   gain needs ρ > (γ₂ − 2b)/(γ₁ − 2b), passivity needs ρ ≤ γ₂/γ₁; compatible iff γ₁ > γ₂. For γ₁ = 10b,
-  γ₂ = 4b: 0.25 < ρ ≤ 0.40; design uses 0.36 (checked: ρ = 0.25 lossy, 0.30 gain).
+  γ₂ = 4b: 0.25 < ρ ≤ 0.40; design used 0.36 until 2026-12-11, now 0.40 (the passivity limit = classical
+  EIT; "Pre-draft runs" item 0) (checked: ρ = 0.25 lossy, 0.30 gain).
   **Refined (2026-11-17), full derivation in notes/two_line_conditions.pdf:** passivity is exactly
   ρ ≤ min(γ₁/γ₂, γ₂/γ₁), independent of ω₀. For general detuning Δ = ω₀² − ω_r², gain needs
   ρ > ρ_gain(Δ) = (B₁/B₂)(A₂² + B₂²)/(A₁² + B₁²), with A_i = Δ − b(γ_i − b) and B_i = ω_r(γ_i − 2b). For γ₁ > γ₂
@@ -713,6 +715,7 @@ One paper: all of the complex-frequency sKK work. Figures come first; their orde
 **Before submission:** a full citation audit. Novitsky's thickness relevance nearly slipped through.
 
 ## Fabry–Pérot poles of a dispersive slab: chains, circles and ε zeros (rewritten 2026-12-10)
+*(Two-line numbers here are for f₂/f₁ = 0.36; the 0.40 values are in "Pre-draft runs (2026-12-11)", item 0. The picture is the same.)*
 
 Figure: `figures/chains_overlay.png` (`fig_fp_chains.py`). Builds on "Slowest slab mode vs thickness"
 above (modulus condition, L_th), which it does not repeat.
@@ -870,7 +873,8 @@ gives a per-frequency threshold
 - g is gain minus loss: "virtual gain" from the drive's decay (vacuum already has g = |ω″|)
   minus material absorption. ln(1/|r|) is the mirror loss. This is a laser threshold.
 - The slab's threshold is min over x (first touch; actual crossing within about one FSR).
-  - Two-line: min 2.01λ at x = 0.993ω_r (2.09λ at ω_c).
+  - Two-line: min 2.01λ at x = 0.993ω_r (2.09λ at ω_c). At f₂/f₁ = 0.40: min 2.03λ at 0.994ω_r; exact
+    threshold (bisection) L* = 2.151λ ("Pre-draft runs" item 2).
   - Off resonance the medium is near vacuum: g ≈ |ω″|, |r| ~ 0.005–0.06, so L_th ≈ 10–25λ (0.3ω_r:
     10λ; 2–3ω_r: 19–24λ). Not reached by our slabs.
 - Virtual gain at ω_c (g(ω_c) > 0) plus passivity forces the curve Im k = 0 between ω_c and the
@@ -886,3 +890,106 @@ gives a per-frequency threshold
   every frequency on the drive line. Any Lorentz medium tends to vacuum far from resonance
   (g → |ω″| > 0), so strictly no homogeneous slab is stable at all L; the far-off thresholds are
   just large (≥ 10λ here).
+
+## Pre-draft runs (2026-12-11): f₂/f₁ = 0.40, oblique incidence, threshold, advisor items
+
+**0. Two-line hole depth switched to f₂/f₁ = γ₂/γ₁ = 0.40** (`cfreq_lib.fano2_design`, `frac` default
+0.9 → 1.0; Kunal's decision). At this depth Im ε = 0 exactly at ω = ω₀ on the real axis: the classical-EIT
+limit (lossy bright oscillator + lossless dark one). It resolves the "two-line medium vs EIT" TO REVISIT.
+Unless a section says otherwise, two-line numbers dated before 2026-12-11 are for 0.36.
+- Unchanged: material poles (−0.25, −0.10 ω_r; set by γ₁, γ₂ only); every ε(ω_c) target; L_th at ω_c =
+  2.086λ (depends only on ε(ω_c)).
+- Changed: f₁ is 15–27% smaller (B7 slab 10.75 → 7.89; B8 max 17.0 → 14.3; B10 max 8.90 → 7.81).
+  ω₀ spread: B8 0.885–1.155 → 0.863–1.160, B10 0.884–1.154 → 0.863–1.161. B7 ω₀ = 1.00236 ω_r
+  ((ω₀² − a²)/b² = 1.89, was 1.74). Min Im ε on the real axis ≈ 1e-17–1e-8 (≥ 0; the lossless point).
+- All reruns settle to the ω_c values: B7 1λ |τ(t)|/|τ_c| = 1 by t = 100; B8 (simple and random
+  targets, η = 0.05 and 0.01) to 3 digits; B10 R_L = 1.3e-11, R_R = 8.8e-9, T = 1.000000, highest stack
+  pole −0.0985 ω_r. 1λ slab top pole 0.9843 − 0.0628i; 5λ: 0.9923 − 0.0341i, 4 poles above the drive.
+  L_th min along the drive line 2.03λ at 0.994 ω_r (was 2.01λ).
+- FP-chain table (fig_fp_chains.py) at 0.40, (exact pole; ray error, circle error) — same picture as the
+  0.36 table in the FP section: broad 1λ m = 5: 0.9531 − 0.2422i (16%, 14%), m = 40: 0.3%, 0.2%;
+  subtracted 1λ m = 5: 1.0051 − 0.0998i (26%, 13%), m = 40: 0.4%, 0.2%; subtracted 5λ m = 5:
+  0.9627 − 0.0705i (444%, 4.8%), m = 40: 7.9%, 1.1%. Subtracted A = −0.252, ε_reg = 0.899 + 0.661i;
+  broad A = +0.647. Circle diameters 0.41 ω_r (broad), 0.085 ω_r (subtracted).
+
+**1. Oblique incidence in the time domain** (`exp_oblique_td.py` → `data/oblique_td.npz`;
+`fig_stable_gain.py oblique` → `B11_oblique_td.png`). B8 unit-transmission stack (two-line layers), 0–80°
+in 10° steps, s and p; the pulse arrives from a fixed direction (k_x = ω sin θ at every complex ω).
+- Pole check at every angle: the argument principle on A − B (the transfer-matrix denominator; its zeros
+  are the poles of r_L, r_R, t) over Re ω ∈ [0.05, 4] ω_r, Im ω ∈ [−|ω″|, +0.05 ω_r] gives **0 poles above
+  the drive line** at all 18 (angle, polarisation) pairs. Positive control: the 5λ homogeneous slab gives 4
+  (two-line) and 6 (EIT), as exp_slab_poles.count_above.
+- Time domain at t = 150 T_r equals the ω_c values at every angle: max relative deviation 7e-4 (s) and
+  3e-3 (p) on R_L (absolute ~1e-13), ~1e-7 on R_R and T.
+  - s: R_L 1.1e-10 (0°) … 2.4e-6 (80°), R_R 0.195 … 0.011, T 0.99953–0.99998.
+  - p: R_L 7e-12 … 2.1e-6, R_R 0.171 … 0.005 (dip at 45°, the graded-medium Brewster angle), T 0.99955–0.99994.
+- Single-Lorentz layers (same targets at ω_c) diverge at every angle: at t = 85, R_L = 19–360, T = 7–560.
+- B10 (Longhi Θ = 3k₀, 955 layers, two-line only; `B11b_oblique_td_longhi.png`): 0 poles above the drive at
+  every angle; time domain = ω_c values (max relative deviation 1e-2 on R_L ~ 1e-11, 2e-3 on R_R, 6e-8 on T).
+  s: R_L 2e-12–9e-11, R_R 8e-11–3e-8; p: R_L 3e-13–8e-11, R_R 1e-11–2e-8; T = 1.000000–1.000002 (both).
+
+**2. Thickness at threshold** (`exp_slab_threshold.py` → `data/slab_threshold.npz`; `fig_stable_gain.py
+threshold` → `B7_fano2_threshold.png`). Homogeneous two-line slab, ε(ω_c) = 1 − 0.3i.
+- Exact threshold (bisection on the highest pole of t crossing Im ω = −|ω″|): **L* = 2.151λ_r**; first-order
+  L_th = 2.086λ (3% low).
+- T(t)/T(ω_c), contour shifted to 0.9·min(|ω″|, |Im ω_top|) (exact; reaches 10³ T_r):
+  | L/λ_r | top pole (ω_r) | T(t)/T(ω_c) at t = 100, 300, 600 | growth rate of T, predicted 2(|ω″| − |Im ω_top|) / fitted |
+  |---|---|---|---|
+  | 1 | 0.9843 − 0.0628i | 1.0003, 1.0000, 1.0000 | settles |
+  | 2 | 0.9877 − 0.0509i | 1.08, 0.989, 1.036 | settles, slowly (pole 1.7% below the drive) |
+  | 2.25 | 0.9989 − 0.0485i | 4.7, 396, 1.3e5 | 0.0194 / 0.0193 per T_r |
+  | 2.5 | 0.9888 − 0.0468i | 18, 7.2e4, — | 0.0406 / 0.0406 |
+  | 3 | 0.9897 − 0.0434i | 3.2e3, 6.2e10, — | 0.083 / 0.083 |
+  | 5 | 0.9923 − 0.0341i | 1.0e11, —, — | 0.200 / 0.197 |
+- Near L* the switch is in the settling TIME, not a jump: at 2λ the transient lasts ~400 T_r.
+
+**3. Advisor items** (`exp_advisor_items.py` → `data/advisor_items.npz`; `fig_advisor_items.py` → `C*.png`).
+- **a** (`C1a_no_eps2_b8.png`), B8 target, ideal staircase, (R_L, R_R, T):
+  | profile | at ω_c | at real ω_r |
+  |---|---|---|
+  | target | 1.3e-10, 0.171, 0.9999 | 8.2e-11, 0.169, 1.0000 (needs real gain) |
+  | ε″ removed | 0.045, 0.045, 0.952 | 0.045, 0.045, 0.955 |
+  | ε″ → \|ε″\| | 0.034, 0.034, 0.53 | 0.037, 0.037, 0.53 |
+  Time domain at ω_c (each from two-line layers; none has a pole above the drive) settles to the ω_c
+  column. At ω_r the ε″-removed profile is a lossless dielectric: real-frequency drive settles to 0.045,
+  0.045, 0.955. Unit transmission needs the gain half of ε″; removing ε″ costs 5% in T and opens
+  R_L = 0.045 from both sides.
+- **l** (`C1l_no_eps2_longhi.png`), Longhi Θ = 3k₀, (R_L, R_R, T): target 1.3e-11, 8.8e-9, 1.000000 at ω_c
+  (4.5e-13, 3.9e-9, 1.000000 at ω_r, real gain needed); ε″ removed 4.8e-8, 4.8e-8, 1.0020 at ω_c (7.9e-8,
+  7.9e-8, 1.0000 at ω_r); ε″ → |ε″| 3.7e-5, 3.7e-5, 0.392 (3.8e-5, 3.8e-5, 0.391 at ω_r). Time domain at ω_c
+  (two-line layers) settles to the ω_c values for all three; ε″ removed at real ω_r settles to 7.9e-8, 1.0000.
+  So at Θ = 3k₀ removing ε″ changes almost nothing (R ≤ 1e-7 either way); replacing it by loss costs 61% of T.
+  The one-way/unit-T role of ε″ only shows at lower Θ (2k₀: R_R = 2.7e-2; item l of the feedback file).
+- **b** (`C2_gamma_carrier.png`), B3a 1λ single-Lorentz slab.
+  - (i) ω₀², ω_p² fixed at the B3a gain-slab values (ε(ω_c) = 1 − 0.3i at γ = |ω″|), γ swept 0.25–2.5 × 2|ω″|:
+    Im ε(ω_c) changes sign exactly at γ = 2|ω″| (Im χ ∝ −(2|ω″| − γ)). The slab's slowest pole crosses the
+    drive line at γ/2|ω″| = 0.983 (the FP poles sit just below the material pole). T(t = 80)/T(ω_c) =
+    10²–10¹² below, 1 above ≈ 1.15. In between the pole is just below the drive line and the transient
+    outlives the window; at γ = 2|ω″| itself the material pole sits ON the drive line, ε(ω_c) = −5 and
+    T(ω_c) = 7e-13.
+  - (ii) γ/2|ω″| = 0.5, carrier Re ω swept 0.9–1.1 ω_r along Im ω = −|ω″|: time domain exceeds T(ω) by
+    10⁴–10⁷ at every carrier.
+  - (iii) γ/2|ω″| = 1.5 (B3a loss slab) and the two-line slab: time domain = T(ω) at every carrier (max
+    relative deviation 1.5e-11 and 9e-6). The two-line slab keeps T > 1 (virtual gain) over 0.962–1.043 ω_r (max 6.1).
+- **e** (`C3_absorption_drive_line.png`), B8 stack, A = 1 − R − T: at ω_c A_L = 5.7e-5, A_R = −0.17 (both
+  realisations). Two-line, drive line: A_R < 0 for 0.968–1.047 ω_r (min −0.17), A_L < 0 only in
+  0.9945–0.9995 (min −7e-4); real axis A ≥ 0.19. Single Lorentz: A < 0 almost everywhere below ≈ 1.03–1.05
+  ω_r on the drive line (min −0.29).
+- **k** (`C4_eps_wr_side_by_side.png`): ε(y, ω_r), single Lorentz ε′ 0.96–1.22, ε″ ≤ 0.39; two-line
+  ε′ 0.94–1.15, ε″ ≤ 0.27; both ε″ ≥ 0.
+- **Loss–gain contrast test** (`C5_loss_gain_contrast.png`): B8 target vs ε″ → |ε″| (two-line layers for both,
+  time domain at t = 150 = ideal values), strength max|χ| = 0.1–1.0. Target: T = 0.9999–1.0000, R_L
+  5e-12 → 5e-10. All-loss: T = 0.88 → 0.28, R_L = 2e-3 → 0.086. B8 (0.5): 1.0000 vs 0.53.
+- **m**, King/Horsley/Philbin 2017 (read 2026-12-11). Neither paper comments on ε′ < 1 or on a 4th-order pole.
+  - PRL 118, 163201 (perfect transmission): "such profiles consisting of poles of order 2 or higher [so
+    N₁ = 0 in Eq. (5)] exhibit zero reflection and perfect transmission regardless of their number N_j,
+    weight a_j,k, or position z_j,k in the lower half plane". Gain is never named; the profiles are called
+    "complex valued (i.e., have reactive and dissipative properties)", and the imaginary part is said to
+    have "vanishing integral on the real line" (so it must change sign). Realisation: "Although the
+    construction of such profiles represents an enormous practical challenge…"
+  - J. Opt. 19, 085603 (zero R and T): "by including only double or higher order poles, we can obtain
+    profiles which give perfect transmission without reflection"; the |t| = 1 / 0 < |t| < 1 / |t| = 0
+    classification by the decay of χ is stated "in the absence of any singularities … and any gain in the
+    material (i.e. the permittivity has non-negative imaginary part)".
+  - So our points (ε′ < 1 is forced by ∫χ dx = 0; the unit-T profiles need gain at real ω) are not made
+    there and are ours to state.
