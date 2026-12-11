@@ -752,3 +752,21 @@ poles by root-finding (residual < 1e-10):
 | m²\|ω_m − ω_p\| | 3.569 | 3.250 | 3.170 | 3.151 | 3.146 |
 
 Prediction: \|A\|(\|ω_p\|L/π)² = 3.144. The law holds, with O(1/m) corrections.
+
+**Real and imaginary parts (2026-12-10).** Lorentz line with signed weight f: ω_p = Ω − iγ/2,
+Ω = √(ω₀² − γ²/4), A = f/(2Ω), ω_p² = Ω² − γ²/4 − iγΩ. Then
+  Re ω_m ≈ Ω − A L² (Ω² − γ²/4)/(mπ)²,   Im ω_m ≈ −γ/2 + A γ Ω L²/(mπ)².
+A > 0 (ordinary line): the chain decays slightly SLOWER than the line and approaches from below in
+frequency. A < 0 (subtracted line of the two-line medium): FASTER, approaching from above.
+
+**Check on the deck media (2026-12-10).** B7 slab, ε(ω_c) = 1 − 0.3i, η = 0.05, L = 1λ_r; exact
+roots of nωL − i ln r = mπ (continuous branch of n), ratio (exact − ω_p)/(pred − ω_p):
+
+| line | ω_p/ω_r | A | m = 5 | 10 | 20 | 40 | 160 |
+|---|---|---|---|---|---|---|---|
+| Long single line | 0.9997 − 0.0250i | +0.047 | 1.17+0.14i | 1.04 | 1.01 | 1.003 | 1.000 |
+| two-line broad (+) | 0.9705 − 0.2500i | +0.882 | 1.14+0.11i | 1.04 | 1.01 | 1.002 | 1.000 |
+| two-line narrow (−) | 0.9972 − 0.1000i | −0.309 | 1.14+0.31i | 1.05 | 1.01 | 1.003 | 1.000 |
+
+The narrow (subtracted) line's chain sits below its pole (Im ω_m/ω_r = −0.100093 at m = 20), as the
+sign of A predicts. The Long line's chain sits at ≈ −0.025ω_r, above the drive line at −0.05ω_r.

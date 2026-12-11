@@ -423,6 +423,16 @@ I judged relevant to the search goals). Fair ranking for those goals (no virtual
 issue); none of the three searches asked for the origin of the settling criterion.
 Related, already in section 6 optional list (from #1/#2): Ben Soltane et al., LPR 2022, "Derivation
 of the transient and steady optical states from the poles of the S-matrix" — consider at the audit.
+  Checked 2026-12-10: closed access (OpenAlex: closed; HAL hal-04415569 is metadata only). Same
+  content is Chapter 2 of Ben Soltane's PhD thesis (Aix-Marseille, 2024, theses.fr/2024AIXM0374,
+  CC BY-NC-ND, open). Contents: symmetric FP slab; exact lossless poles and residues (our
+  non-dispersive formula); §2.3.4 "From transient to permanent regime" under a causal REAL sinusoid
+  (resonant states only in the transient); §2.4 dispersive gold slab (Drude + 2 Lorentz), poles
+  found numerically, "infinite number of poles", high-frequency poles treated as lossless
+  n = √ε∞. No complex-frequency drive, no virtual gain, no asymptotic law for poles accumulating at
+  a material pole. Use: cite for the FP-slab pole expansion and the transient/permanent split of a
+  slab's response; it is not a precursor for the accumulation law (Ismail & Gralak, Sehmi et al.
+  remain those).
 
 ---
 
