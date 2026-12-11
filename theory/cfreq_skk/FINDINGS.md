@@ -727,20 +727,24 @@ n(ω)ω → ∞. That happens only at a pole of ε.
   **ω_m ≈ ω_p − A (ω_p L / mπ)²**   (m → ∞)
 
 **4. Consequences.**
-1. The chain converges to ω_p like 1/m², from the side set by arg A. That gives infinitely many
-   poles, and Im ω_m → Im ω_p.
+1. The chain converges to ω_p like 1/m², from the side set by arg(A ω_p²). That gives infinitely many
+   poles, and Im ω_m → Im ω_p. Single Lorentz: A real > 0 and Im ω_p² = −γ Re ω_p < 0, so the chain
+   approaches from lower Re ω and from ABOVE (slightly slower decay than γ/2): Im(ω_m − ω_p) ≈
+   Aγ Re ω_p L²/(mπ)² (3.9e-5 at m = 80, matches exact).
    - If the material pole is above the drive line, some FP poles are too.
    - This is why the material condition is **necessary**.
 2. ω_p itself is not a pole of t. There n → ∞ and r → 1 (perfect mirror), so t → 0, the dark
    background around × in the maps.
 3. The low-m end of the chain feels the faces and is L-dependent. Above L_th it is these modes
    that cross the drive, which is why the material condition is **not sufficient**.
-4. Thicker L pushes the chain closer to ω_p at fixed m (the L² factor). At fixed m it packs more
-   modes near the pole.
+4. Thicker L pushes the m-th mode FARTHER from ω_p (distance ∝ L²), but the number of modes within
+   any fixed distance d of ω_p grows ∝ L/√d: thicker slabs pack more modes near the pole.
+   [Corrected 2026-12-10; earlier text said "closer at fixed m", which was backwards.]
 5. Polariton picture: the slab samples k = nω ≈ mπ/L. Large k exists only on the flat,
    matter-like branch at ω_p.
 
-**Check (2026-12-10).** Single-Lorentz slab: ω₀ = 2π, γ = 0.5, ω_p = π, L = 1, c = 1. Exact
+**Check (2026-12-10).** Single-Lorentz slab: ε = 1 + ω_pl²/(ω₀² − ω² − iγω), ω₀ = 2π, γ = 0.5, plasma frequency ω_pl = π
+(not the material pole; ω_p = −iγ/2 + √(ω₀² − γ²/4) = 6.2782 − 0.25i, A = ω_pl²/(2√(ω₀² − γ²/4)) = 0.786), L = 1, c = 1. Exact
 poles by root-finding (residual < 1e-10):
 
 | m | 5 | 10 | 20 | 40 | 80 |

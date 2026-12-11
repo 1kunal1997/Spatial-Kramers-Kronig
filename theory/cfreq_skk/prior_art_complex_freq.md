@@ -408,9 +408,21 @@ Where it is stated (both read in full on 2026-12-10, PDFs in Papers/):
 
 Suggested use: review (+ Hinney 2024 as the source of Eq. 2) for the single-resonator statement and
 the terminology; Lalanne & Wu for the explicit multi-mode inequality, which is the form we need
-(infinitely many FP poles). Hinney 2024 is not in Papers/ (paywalled; came from the review's ref list
-and from section 2's "not opened" list, not a new search). Decide whether to add it at the
-citation audit.
+(infinitely many FP poles).
+
+**Hinney et al., Nat. Commun. 15, 2741 (2024)** — added to Papers/ 2026-12-10 (open access).
+Eq. 1: T̃(t) = T̃_ts(t) + T̃_qss, single ring resonator (CMT), transient ∝ e^{−(κ + iΔ + ω_im)t}
+relative to the input; this is the review's Eq. 2 and the origin of the "quasi-steady state" /
+"transient" wording. Regime is virtual critical coupling (extra virtual LOSS on an overcoupled
+ring), so the transient always dies and no instability condition is stated; only "too short a pulse
+may not reach the quasi-steady state". Cite as the source of the decomposition, not of the
+drive-vs-mode inequality.
+Undermind: found in #1 (r = 0.556) and #3 (r = 0.496), both below the r = 1 relevance threshold,
+so it fell into background and was not in the section-6 optional lists (which took only the hits
+I judged relevant to the search goals). Fair ranking for those goals (no virtual gain, no settling
+issue); none of the three searches asked for the origin of the settling criterion.
+Related, already in section 6 optional list (from #1/#2): Ben Soltane et al., LPR 2022, "Derivation
+of the transient and steady optical states from the poles of the S-matrix" — consider at the audit.
 
 ---
 
